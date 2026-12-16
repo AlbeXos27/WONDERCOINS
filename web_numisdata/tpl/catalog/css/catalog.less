@@ -572,3 +572,447 @@
 }
 @media (max-width: 767px) {
 }
+
+/* ===== VISUAL REFRESH (only looks: colors, borders, spacing). Delete this block to go back ===== */
+@media screen {
+
+  /* title */
+  #main .inner > h1 {
+    margin-bottom: 0.25em;
+    color: #111;
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  #main .inner > .golden-separator {
+    height: 3px;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #222 0, #222 7em, #8a8a8a 7em, rgba(138, 138, 138, 0.15) 100%);
+  }
+
+  /* search form card */
+  #items_container #search_form {
+    margin-top: 1em;
+    padding: 1.25em 1.25em 1em;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  #search_form input[type="text"],
+  #search_form input[type="number"] {
+    border: 1px solid #dde3e2;
+    border-radius: 8px;
+    padding-left: 0.8em;
+    padding-right: 0.8em;
+    background-color: #f8faf9;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  #search_form input[type="text"]:hover,
+  #search_form input[type="number"]:hover {
+    border-color: #b7cbc7;
+  }
+  #search_form input[type="text"]:focus,
+  #search_form input[type="number"]:focus {
+    border-color: #005f54;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 95, 84, 0.16);
+  }
+  #search_form input[type="text"]:not(:placeholder-shown) {
+    border-bottom: 2px solid #be875a;
+  }
+
+  /* space between fields */
+  #search_form .form-row.fields .form-group {
+    margin-bottom: 0.6em;
+  }
+
+  /* buttons */
+  #search_form input[type="submit"],
+  #search_form input[type="button"].button_reset {
+    border-radius: 8px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  #search_form input[type="submit"] {
+    background-color: #005f54;
+    box-shadow: none;
+  }
+  #search_form input[type="submit"]:hover {
+    background-color: #00473f;
+  }
+  #search_form input[type="button"].button_reset {
+    color: #005f54 !important;
+    box-shadow: inset 0 0 0 2px #005f54;
+  }
+  #search_form input[type="button"].button_reset:hover {
+    background-color: rgba(0, 95, 84, 0.08);
+  }
+
+  /* results */
+  #rows_list .mint {
+    color: #8a6a22;
+  }
+  #rows_list .row_node {
+    border-top: 0;
+  }
+  #rows_list .term {
+    color: #8a6a22;
+  }
+  #rows_list .no_results_found {
+    padding: 2em 1em;
+    text-align: center;
+    color: #005f54;
+  }
+
+  /* type card */
+  #rows_list .type_container {
+    margin: 0.6em 0;
+    padding: 1.1em 1.25em;
+    column-gap: 1.25em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    color: #333;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  #rows_list .type_container:hover {
+    border-color: #e6c65f;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+  }
+  /* type number */
+  #rows_list .type_container .term {
+    display: inline-block;
+    margin: 0 0.6em 0.4em 0;
+    padding: 0.15em 1em;
+    border-radius: 999px;
+    background: #005f54;
+    color: #fff;
+    font-weight: 700;
+  }
+  #rows_list .type_container .term a,
+  #rows_list .type_container .term .keyword {
+    color: #fff;
+  }
+  /* material, denomination, weight, diameter */
+  #rows_list .type_info > span:not(.term) {
+    display: inline-block;
+    margin: 0 0.35em 0.4em 0;
+    padding: 0.1em 0.7em;
+    border-radius: 6px;
+    background: #f4f1e8;
+    color: #222;
+    font-size: 15px;
+    font-weight: 400;
+  }
+  #rows_list .type_info > span.ref_type_total_weight_items,
+  #rows_list .type_info > span.ref_type_total_diameter_items {
+    padding: 0;
+    background: none;
+    color: #777;
+    font-size: 13px;
+  }
+  /* obverse and reverse */
+  #rows_list .type_info .descriptions {
+    margin-top: 0.4em;
+    padding-top: 0.8em;
+    column-gap: 1em;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-top: 1px solid #eeebe3;
+    font-weight: 400;
+  }
+  #rows_list .descriptions .legend_obverse:not(:empty),
+  #rows_list .descriptions .legend_reverse:not(:empty) {
+    padding: 0.5em 0.75em;
+    background: #faf8f2;
+    border: 1px solid #eeebe3;
+    border-radius: 8px;
+    align-content: start;
+  }
+  /* coin images */
+  #rows_list .coins_images_container {
+    padding: 0.75em;
+    background: #fff; /* same as the card: photos with white background blend in */
+  }
+  #rows_list .types_img img {
+    transition: transform 0.2s;
+  }
+  #rows_list .types_img img:hover {
+    transform: scale(1.04);
+  }
+  #rows_list .ref_type_equivalents,
+  #rows_list .collection_auction:not(:empty) {
+    padding-top: 0.6em;
+    color: #666;
+  }
+
+  /* period: a little air */
+  #search_form .form-group.range_slider {
+    margin-top: 0.5em;
+  }
+  #search_form .range_slider .range_slider_labels {
+    height: auto;
+    align-items: center;
+    margin-bottom: 0.5em;
+  }
+  #search_form .range_slider input.range_slider_value {
+    width: 4.2em;
+    height: 2.4em;
+    margin: 0;
+    padding: 0 0.25em;
+    color: #111;
+    font-weight: 600;
+    background-color: #fff;
+    border: 1px solid #9fb8b3;
+  }
+
+  /* dropdown list of the filters */
+  body ul.ui-autocomplete.ui-widget.ui-widget-content {
+    margin-top: 4px;
+    padding: 0.35em;
+    font-family: "Source Sans Pro", Helvetica, sans-serif;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #dde3e2, 0 10px 28px rgba(0, 0, 0, 0.16);
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper {
+    font-family: inherit;
+    padding: 0.45em 0.8em;
+    border-radius: 6px;
+    color: #444;
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper:hover,
+  body ul.ui-autocomplete .ui-menu-item-wrapper.ui-state-active {
+    background: #e6c65f;
+    color: #000;
+    font-weight: 700;
+  }
+
+  /* hierarchy of results. A level is closed when the script hides its children (inline display: none) */
+  #rows_list .numismatic_group,
+  #rows_list .people,
+  #rows_list .mint_div {
+    cursor: pointer;
+    margin: 0.35em 0;
+    padding-top: 0.35em;
+    padding-bottom: 0.35em;
+    border-radius: 8px;
+  }
+  /* !important: these colors are written inline by the script */
+  #rows_list .numismatic_group {
+    margin-top: 1.25em;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    color: #000;
+    font-size: 1.2em;
+    font-weight: 700;
+  }
+  #rows_list .people {
+    color: #2d8525 !important;
+    font-size: 0.95em;
+    font-weight: 700;
+  }
+  #rows_list .mint_div {
+    color: #8a6a22 !important;
+    font-weight: 700;
+  }
+  #rows_list .row_node {
+    cursor: auto;
+    font-weight: 400;
+  }
+  #rows_list .numismatic_group .row_node {
+    font-size: 16px;
+  }
+
+  /* arrow: open */
+  #rows_list .numismatic_group::before,
+  #rows_list .people::before,
+  #rows_list .mint_div::before {
+    content: "▾";
+    display: inline-block;
+    width: 1.3em;
+  }
+  /* closed: soft bar and arrow to the right */
+  #rows_list .numismatic_group:has(> .people[style*="display: none"], > .mint_div[style*="display: none"]),
+  #rows_list .people:has(> .mint_div[style*="display: none"], > .row_node[style*="display: none"]),
+  #rows_list .mint_div:has(> .row_node[style*="display: none"]) {
+    background: #f1efe8;
+  }
+  #rows_list .numismatic_group:has(> .people[style*="display: none"], > .mint_div[style*="display: none"])::before,
+  #rows_list .people:has(> .mint_div[style*="display: none"], > .row_node[style*="display: none"])::before,
+  #rows_list .mint_div:has(> .row_node[style*="display: none"])::before {
+    content: "▸";
+  }
+  /* mouse over the title of a level (not over its content) */
+  #rows_list .numismatic_group:hover:not(:has(> *:hover)),
+  #rows_list .people:hover:not(:has(> *:hover)),
+  #rows_list .mint_div:hover:not(:has(> *:hover)) {
+    box-shadow: inset 0 -2px 0 #e6c65f;
+  }
+}
+
+/* ===== Same size for every type card. Coin images fit a fixed box (the script sizes them by diameter) ===== */
+@media screen {
+  /* !important: the widths are written inline by the script */
+  #rows_list .types_img {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5em;
+    width: 100% !important;
+  }
+  #rows_list .types_img img {
+    display: block;
+    width: 100% !important;
+    height: 160px;
+    object-fit: contain;
+  }
+  #rows_list .types_img a.image_link {
+    display: block;
+    min-width: 0;
+    border: 0;
+  }
+}
+@media screen and (min-width: 843px) {
+  #rows_list .type_container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40%;
+    min-height: 260px;
+    align-content: start;
+  }
+}
+/* ===== Mobile (only looks) ===== */
+@media screen and (max-width: 842px) {
+  #main .inner > h1 {
+    font-size: 1.7em;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  /* search form: one field per line. 16px avoids the zoom of iPhone on focus */
+  #items_container #search_form {
+    padding: 1em 0.85em 0.85em;
+  }
+  #search_form .form-row.fields {
+    display: flex;
+    flex-direction: column;
+  }
+  #search_form .form-row.fields .form-group {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #search_form input[type="text"],
+  #search_form input[type="number"] {
+    width: 100%;
+    font-size: 16px;
+  }
+  #search_form .range_slider input.range_slider_value {
+    width: 4.6em;
+  }
+  #search_form .form-group.button_submit {
+    display: flex;
+    gap: 0.6em;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #search_form .form-group.button_submit input {
+    letter-spacing: 0.12em;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    opacity: 1;
+  }
+
+  /* hierarchy: smaller indent so the cards get the width. !important: written inline by the script */
+  #rows_list .numismatic_group {
+    margin-top: 0.9em;
+    padding-left: 0.2em;
+    padding-right: 0;
+    font-size: 1.05em;
+  }
+  #rows_list .people,
+  #rows_list .mint_div {
+    padding-left: 0.45em !important;
+    padding-right: 0;
+  }
+  #rows_list .numismatic_group::before,
+  #rows_list .people::before,
+  #rows_list .mint_div::before {
+    width: 1.1em;
+  }
+
+  /* type card */
+  #rows_list .type_container {
+    padding: 0.85em 0.8em;
+    border-radius: 12px;
+  }
+  #rows_list .coins_images_container {
+    padding: 0;
+  }
+  #rows_list .types_img img {
+    height: 135px;
+  }
+  /* obverse above reverse */
+  #rows_list .type_info .descriptions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+  #rows_list .type_info .ref_type_design_reverse {
+    margin-top: 0.4em;
+    padding-top: 0.8em;
+    border-top: 1px solid #eeebe3;
+  }
+  #rows_list .descriptions span {
+    margin-right: 0;
+  }
+  #rows_list .legend_obverse,
+  #rows_list .legend_reverse {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #rows_list .ref_type_equivalents,
+  #rows_list .collection_auction {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}
+/* ===== "Operador global" inside the form card (only looks) ===== */
+@media screen {
+  /* the operator is floated: keep it inside the white card */
+  #items_container #search_form {
+    display: flow-root;
+  }
+}
+@media screen and (max-width: 842px) {
+  #search_form .form-group.field_operators {
+    float: none;
+    clear: both;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0.85em 0 0;
+    padding: 0.75em 0 0;
+    border-top: 1px solid #eeebe3;
+  }
+  #search_form .field_operators span.operators {
+    margin: 0 auto 0 0;
+    padding: 0;
+    font-weight: 600;
+    color: #444;
+  }
+  /* hidden native radio: out of the flow so it does not move the labels */
+  #search_form .field_operators input[type="radio"] {
+    position: absolute;
+  }
+  #search_form .field_operators label {
+    margin: 0 0 0 0.5em;
+    padding-right: 0.25em;
+    line-height: 1.8em;
+  }
+}

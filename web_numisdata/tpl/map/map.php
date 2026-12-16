@@ -25,6 +25,7 @@
 		page::$js_ar_url[]	= __WEB_TEMPLATE_WEB__ . '/assets/lib/leaflet/markercluster/leaflet.markercluster.js';
 		page::$js_ar_url[]	= __WEB_TEMPLATE_WEB__ . '/assets/lib/leaflet/leaflet.legend.js';
 		page::$js_ar_url[]	= __WEB_TEMPLATE_WEB__ . '/assets/lib/leaflet/leafletdraw/leaflet.draw.js';
+		page::$js_ar_url[]	= __WEB_TEMPLATE_WEB__ . '/map/js/map_popup.js'; // only layout: full page map and pop-up windows
 		// page::$js_ar_url[]  = __WEB_TEMPLATE_WEB__ . '/catalog/js/catalog.js';
 		page::$js_ar_url[]  = __WEB_TEMPLATE_WEB__ . '/catalog/js/catalog_row_fields'.JS_SUFFIX.'.js';
 		page::$js_ar_url[]  = __WEB_TEMPLATE_WEB__ . '/type/js/type_row_fields'.JS_SUFFIX.'.js';

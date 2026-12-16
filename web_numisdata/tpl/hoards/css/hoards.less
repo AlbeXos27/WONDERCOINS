@@ -101,3 +101,672 @@
 			border-bottom: none;
 		}
 	}//end .rows_container
+
+/* ===== VISUAL REFRESH (only looks: colors, borders, spacing). Delete from here to the end to go back ===== */
+@media screen {
+
+  /* title */
+  #main .inner > h1 {
+    margin-bottom: 0.25em;
+    color: #111;
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  #main .inner > .golden-separator {
+    height: 3px;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #222 0, #222 7em, #8a8a8a 7em, rgba(138, 138, 138, 0.15) 100%);
+  }
+
+  /* search form card */
+  #form_container #search_form {
+    margin-top: 1em;
+    padding: 1.25em 1.25em 1em;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  #search_form input[type="text"],
+  #search_form input[type="number"] {
+    border: 1px solid #dde3e2;
+    border-radius: 8px;
+    padding-left: 0.8em;
+    padding-right: 0.8em;
+    background-color: #f8faf9;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  #search_form input[type="text"]:hover,
+  #search_form input[type="number"]:hover {
+    border-color: #b7cbc7;
+  }
+  #search_form input[type="text"]:focus,
+  #search_form input[type="number"]:focus {
+    border-color: #005f54;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 95, 84, 0.16);
+  }
+  #search_form input[type="text"]:not(:placeholder-shown) {
+    border-bottom: 2px solid #be875a;
+  }
+
+  /* space between fields */
+  #search_form .form-row.fields .form-group {
+    margin-bottom: 0.6em;
+  }
+
+  /* buttons */
+  #search_form input[type="submit"],
+  #search_form input[type="button"].button_reset {
+    border-radius: 8px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  #search_form input[type="submit"] {
+    background-color: #005f54;
+    box-shadow: none;
+  }
+  #search_form input[type="submit"]:hover {
+    background-color: #00473f;
+  }
+  #search_form input[type="button"].button_reset {
+    color: #005f54 !important;
+    box-shadow: inset 0 0 0 2px #005f54;
+  }
+  #search_form input[type="button"].button_reset:hover {
+    background-color: rgba(0, 95, 84, 0.08);
+  }
+
+  /* dropdown list of the filters */
+  body ul.ui-autocomplete.ui-widget.ui-widget-content {
+    margin-top: 4px;
+    padding: 0.35em;
+    font-family: "Source Sans Pro", Helvetica, sans-serif;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #dde3e2, 0 10px 28px rgba(0, 0, 0, 0.16);
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper {
+    font-family: inherit;
+    padding: 0.45em 0.8em;
+    border-radius: 6px;
+    color: #444;
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper:hover,
+  body ul.ui-autocomplete .ui-menu-item-wrapper.ui-state-active {
+    background: #e6c65f;
+    color: #000;
+    font-weight: 700;
+  }
+
+  #form_container #search_form {
+    display: flow-root;
+  }
+
+  /* desktop record: one card per block */
+  #rows_container .grid-stack-item-content {
+    border: 1px solid #e8e6df;
+    border-radius: 14px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+    color: #333;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  #rows_container .grid-stack-item-content:hover {
+    border-color: #e6c65f;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.11);
+  }
+  #rows_container #titulo-ficha .title_mobile {
+    border: 0;
+    color: #111;
+    margin: 0 !important;
+  }
+
+  /* coins column: both sides fit in the card. !important: overrides the fixed 200px */
+  #rows_container .coin-card {
+    margin: 0 0.8em;
+    padding: 1em 0;
+    border-bottom: 1px solid #eeebe3;
+  }
+  #rows_container .coin-card:last-child {
+    border-bottom: 0;
+  }
+  #rows_container .ceca-widget {
+    align-items: stretch;
+  }
+  #rows_container .coin-imagenes {
+    display: flex;
+    justify-content: center;
+    gap: 0.6em;
+  }
+  #rows_container .coin-img {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100% !important;
+    max-width: 170px;
+    height: 170px !important;
+    object-fit: contain;
+    background: #fff;
+  }
+  #rows_container .coin-name {
+    display: inline-block;
+    margin-top: 0.6em;
+    padding: 0.15em 1em;
+    border: 0;
+    border-radius: 999px;
+    background: #005f54;
+    color: #fff;
+    font-weight: 600;
+  }
+  #rows_container .coin-name:empty {
+    display: none;
+  }
+
+  /* hierarchy tree */
+  #rows_container .container_title .title {
+    color: #111;
+  }
+  #rows_container .container_title .imagen {
+    cursor: pointer;
+  }
+  #rows_container .line-tittle_mid {
+    color: #8a6a22;
+  }
+  #rows_container .info_link {
+    border-bottom: 0;
+    color: #8a6a22;
+    line-height: 1.4;
+  }
+  #rows_container .info_link:hover {
+    color: #000 !important;
+    box-shadow: inset 0 -3px 0 #e6c65f;
+  }
+  #rows_container .button_display {
+    background: #005f54;
+    color: #fff !important;
+    box-shadow: none;
+  }
+  #rows_container .button_display:hover {
+    background: #00473f;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  /* flip cards of the coins */
+  #rows_container .flip-card-front,
+  #rows_container .flip-card-back {
+    border: 1px solid #e8e6df;
+    border-radius: 14px;
+  }
+  #rows_container .findspot_container,
+  #rows_container .date_container,
+  #rows_container .weight_container,
+  #rows_container .diameter_container,
+  #rows_container .dies_container,
+  #rows_container .collection_container,
+  #rows_container .fin_type_container,
+  #rows_container .section_id_container,
+  #rows_container .weigdia_container,
+  #rows_container .dico_container,
+  #rows_container .finsec_container {
+    border-color: #e4e1d8;
+  }
+
+  /* small screen record */
+  #rows_container .title_mobile {
+    border: 0;
+    line-height: 1.35;
+  }
+  #rows_container .findspot_mobile .title_mobile {
+    display: block;
+    margin-bottom: 0.8em !important;
+    color: #111;
+  }
+  #rows_container .mapa_mobile {
+    border: 1px solid #e8e6df;
+    border-radius: 14px;
+  }
+  /* !important: a general rule for touch screens shrinks every map to 32% x 24% */
+  #rows_container .mapa_mobile.leaflet-container {
+    width: 100% !important;
+    height: 40vh !important;
+    margin: 0 !important;
+  }
+  #rows_container .title_info {
+    color: #111;
+    font-weight: 700;
+  }
+  #rows_container .title_info .golden-separator {
+    margin-top: 0.35em;
+  }
+  #rows_container .info_mobile,
+  #rows_container .bilbiografia_mobile,
+  #rows_container .autores_mobile {
+    margin: 0.6em 0 0 !important;
+    line-height: 1.6;
+    color: #333;
+    overflow-wrap: anywhere;
+  }
+  /* one reference or author per line */
+  #rows_container .bilbiografia_mobile,
+  #rows_container .autores_mobile {
+    white-space: pre-line;
+  }
+}
+
+/* ===== Mobile (only looks) ===== */
+@media screen and (max-width: 842px) {
+  #main .inner > h1 {
+    font-size: 1.7em;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  /* search form: one field per line. 16px avoids the zoom of iPhone on focus */
+  #form_container #search_form {
+    padding: 1em 0.85em 0.85em;
+  }
+  #search_form .form-row.fields {
+    display: flex;
+    flex-direction: column;
+  }
+  #search_form .form-row.fields .form-group {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #search_form input[type="text"],
+  #search_form input[type="number"] {
+    width: 100%;
+    font-size: 16px;
+  }
+  #search_form .range_slider input.range_slider_value {
+    width: 4.6em;
+  }
+  #search_form .form-group.button_submit {
+    display: flex;
+    gap: 0.6em;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #search_form .form-group.button_submit input {
+    letter-spacing: 0.12em;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    opacity: 1;
+  }
+
+  #rows_container .container_prueba .container_prueba {
+    padding-left: 0.7em !important;
+  }
+  #rows_container .button_display {
+    margin-left: 0.5em;
+  }
+}
+
+/* readable text, softer headings and tree spacing (only looks) */
+@media screen {
+  #rows_container .grid-stack-item-content,
+  #rows_container .info_mobile,
+  #rows_container .bilbiografia_mobile,
+  #rows_container .autores_mobile {
+    font-weight: 400;
+  }
+  #rows_container .bilbiografia_mobile,
+  #rows_container .autores_mobile {
+    font-size: 0.9rem;
+  }
+  /* !important: letter spacing of the headings written inside the cards */
+  #rows_container .title_info,
+  #rows_container .grid-stack-item-content h2 {
+    letter-spacing: 0.04em !important;
+  }
+  #rows_container .container_title .title {
+    font-size: 2em;
+    letter-spacing: 0;
+  }
+  #rows_container .arbol_moneda,
+  #rows_container .line-tittle_mid {
+    margin-top: 0.8em;
+  }
+  #rows_container .container_prueba {
+    margin-bottom: 0.4em;
+  }
+  #rows_container .button_display {
+    height: auto;
+    padding: 0.35em 1em;
+    font-size: 13px;
+    line-height: 1.8;
+    letter-spacing: 0.08em;
+    vertical-align: middle;
+  }
+}
+
+@media screen {
+  #rows_container .container_prueba .container_prueba {
+    margin-top: 0.6em;
+  }
+}
+
+/* ===== "Hallazgo jerarquizado": one card per findspot, children inside (only looks) ===== */
+@media screen {
+  #rows_container .container_title {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    margin-top: 1.5em;
+    margin-bottom: 0.9em;
+  }
+  #rows_container .container_title .title {
+    margin: 0 !important;
+  }
+  #rows_container .container_title .imagen {
+    height: 2.2em !important;
+    width: 2.2em;
+    padding: 0.55em;
+    border-radius: 50%;
+    background-color: #f1efe8;
+  }
+  #rows_container .container_title .imagen:hover {
+    background-color: #e6c65f;
+  }
+  /* path opened with the arrow */
+  #rows_container .line-tittle_mid {
+    padding: 0.5em 1em;
+    border-radius: 10px;
+    background: #f4f1e8;
+    color: #5c4716;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  /* cards. !important: indent and name size are written inline by the script */
+  #rows_container .arbol_moneda .container_prueba {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em 1em;
+    min-width: 0;
+    margin: 0;
+    padding: 0.8em 1em !important;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+  #rows_container .arbol_moneda .container_prueba .container_prueba {
+    flex: 0 0 100%;
+    background: #faf8f2;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  #rows_container .arbol_moneda .container_prueba .container_prueba .container_prueba {
+    background: #fff;
+  }
+
+  /* names: black, green, gold by level */
+  #rows_container .arbol_moneda .info_link {
+    flex: 1 1 10em;
+    min-width: 0;
+    margin: 0;
+    font-size: 1.3rem !important;
+    letter-spacing: 0.02em;
+    color: #111;
+    overflow-wrap: anywhere;
+  }
+  #rows_container .arbol_moneda .container_prueba .container_prueba > .info_link {
+    font-size: 1.15rem !important;
+    color: #2d8525;
+  }
+  #rows_container .arbol_moneda .container_prueba .container_prueba .container_prueba > .info_link {
+    font-size: 1.05rem !important;
+    color: #8a6a22;
+  }
+  #rows_container .arbol_moneda .info_link:hover {
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-color: #e6c65f;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+  #rows_container .arbol_moneda .button_display {
+    flex: 0 0 auto;
+    margin: 0 0 0 auto;
+    border-radius: 999px;
+  }
+  /* coin carousel: full width of its card */
+  #rows_container .arbol_moneda .swiper {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0.25em;
+  }
+}
+@media screen and (max-width: 842px) {
+  #rows_container .arbol_moneda .container_prueba {
+    padding: 0.65em 0.6em !important;
+  }
+  #rows_container .arbol_moneda .info_link {
+    font-size: 1.05rem !important;
+  }
+  #rows_container .arbol_moneda .container_prueba .container_prueba > .info_link,
+  #rows_container .arbol_moneda .container_prueba .container_prueba .container_prueba > .info_link {
+    font-size: 0.95rem !important;
+  }
+}
+
+/* ===== Coin cards of "Ver monedas": front with both sides, back with the data (only looks) ===== */
+@media screen {
+  #rows_container .arbol_moneda .swiper {
+    height: 420px;
+    padding-bottom: 2.4em;
+  }
+  #rows_container .arbol_moneda .swiper-slide {
+    background: transparent;
+    box-shadow: none;
+    font-size: 16px;
+  }
+  #rows_container .flip-card {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  #rows_container .flip-card-front,
+  #rows_container .flip-card-back {
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e4e1d8;
+    border-radius: 16px;
+    transition: border-color 0.2s;
+  }
+  #rows_container .flip-card:hover .flip-card-front,
+  #rows_container .flip-card:hover .flip-card-back {
+    border-color: #e6c65f;
+  }
+
+  /* front: the two sides, same size */
+  #rows_container .flip-card-front {
+    gap: 4%;
+    padding: 1em 3.2em;
+  }
+  #rows_container .flip-card-front img {
+    flex: 0 1 44%;
+    min-width: 0;
+    max-width: 44%;
+    height: 80%;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  /* back: label above, value below. !important: beats the sizes of the old mobile rules */
+  #rows_container .flip-card-back {
+    padding: 0.9em 3em;
+    text-align: center;
+  }
+  #rows_container .flip-card-back .type_container {
+    margin: 0 0 0.6em;
+  }
+  #rows_container .flip-card-back .type_link {
+    padding: 0.2em 1.1em;
+    border: 0 !important;
+    border-radius: 999px;
+    background: #005f54;
+    color: #fff !important;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  #rows_container .flip-card-back .weigdia_container,
+  #rows_container .flip-card-back .dico_container,
+  #rows_container .flip-card-back .finsec_container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4em;
+    border: 0;
+  }
+  #rows_container .flip-card-back .weigdia_container,
+  #rows_container .flip-card-back .dico_container,
+  #rows_container .flip-card-back .finsec_container,
+  #rows_container .flip-card-back .date_container {
+    margin-top: 0.4em;
+  }
+  #rows_container .flip-card-back .findspot_container,
+  #rows_container .flip-card-back .date_container,
+  #rows_container .flip-card-back .weight_container,
+  #rows_container .flip-card-back .diameter_container,
+  #rows_container .flip-card-back .dies_container,
+  #rows_container .flip-card-back .collection_container,
+  #rows_container .flip-card-back .fin_type_container,
+  #rows_container .flip-card-back .section_id_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 0.4em 0.6em;
+    background: #faf8f2;
+    border: 0;
+    border-radius: 10px;
+  }
+  #rows_container .flip-card-back p {
+    flex: 0 0 auto;
+    margin: 0 !important;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  #rows_container .flip-card-back p.descriptive_title {
+    color: #8a6a22;
+    font-size: 0.72rem !important;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  #rows_container .flip-card-back p:not(.descriptive_title) {
+    color: #222;
+    font-size: 0.95rem !important;
+    font-weight: 600;
+  }
+
+  /* arrows and dots */
+  #rows_container .arbol_moneda .swiper-button-prev,
+  #rows_container .arbol_moneda .swiper-button-next {
+    width: 36px;
+    height: 36px;
+    margin-top: -36px;
+    border-radius: 50%;
+    background: #fff;
+    color: #005f54;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  }
+  #rows_container .arbol_moneda .swiper-button-prev::after,
+  #rows_container .arbol_moneda .swiper-button-next::after {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  #rows_container .arbol_moneda .swiper-pagination-bullet-active {
+    background: #005f54;
+  }
+}
+@media screen and (max-width: 842px) {
+  #rows_container .arbol_moneda .swiper {
+    height: 440px;
+    padding-left: 0 !important; /* written inline by the script */
+  }
+  #rows_container .flip-card-front {
+    padding: 0.8em 0.6em;
+  }
+  #rows_container .flip-card-back {
+    padding: 0.7em 0.6em;
+  }
+  /* small arrows at the bottom, next to the dots, so they do not cover the data */
+  #rows_container .arbol_moneda .swiper-button-prev,
+  #rows_container .arbol_moneda .swiper-button-next {
+    top: auto;
+    bottom: 0;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+  }
+}
+
+/* the carousel must not widen the page (#main is a table and grows with its content) */
+@media screen {
+  #rows_container .arbol_moneda .swiper {
+    box-sizing: border-box;
+    contain: inline-size;
+  }
+}
+
+/* ===== wider coin cards; long type names in a normal box (only looks) ===== */
+@media screen {
+  /* right column */
+  #rows_container .coin-card {
+    flex: 0 0 auto;
+    margin: 0 0.35em;
+  }
+  #rows_container .coin-img {
+    max-width: 230px;
+    height: 200px !important;
+  }
+  #rows_container .coin-name {
+    display: block;
+    margin: 0.7em 0 0;
+    padding: 0.55em 0.9em;
+    background: #faf8f2;
+    border: 1px solid #e8e4d8;
+    border-radius: 10px;
+    color: #005f54;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  #rows_container .coin-name:hover {
+    border-color: #e6c65f;
+  }
+  #rows_container .coin-name:empty {
+    display: none;
+  }
+
+  /* "Ver monedas" cards: the whole width of the findspot */
+  #rows_container .flip-card {
+    max-width: none;
+  }
+  #rows_container .flip-card-back .type_link {
+    border-radius: 12px;
+    line-height: 1.45;
+  }
+}
+
+/* long type names on small screens (only looks) */
+@media screen and (max-width: 842px) {
+  #rows_container .arbol_moneda .swiper {
+    height: 520px;
+  }
+  #rows_container .flip-card-back .type_link {
+    font-size: 0.82rem;
+  }
+}

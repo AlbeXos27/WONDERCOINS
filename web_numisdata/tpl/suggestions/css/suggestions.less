@@ -1,0 +1,229 @@
+#suggestions {
+  max-width: 46em;
+  margin: 0 auto 2em;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* wide screens: leave room for the round logo that hangs from the header */
+@media (min-aspect-ratio: 4/3) {
+  #suggestions {
+    margin-top: 6vh;
+    /* the footer's round logo sticks out 50px + 11.5vh above it, then the same 5vh gap */
+    margin-bottom: calc(50px + 16.5vh);
+  }
+  /* the site adds space below #main and above the footer: removed here so both gaps match */
+  #main {
+    padding-bottom: 0;
+  }
+  #footer {
+    margin-top: 0;
+  }
+}
+
+/* head */
+#suggestions .suggestions_head {
+  padding: 0.9em 1.5em;
+  text-align: center;
+  background: #005f54;
+  background: linear-gradient(135deg, #005f54 0%, #00473f 100%);
+  border-bottom: 5px solid #e6c65f;
+}
+#suggestions .suggestions_icon {
+  display: inline-block;
+  width: 2.4em;
+  height: 2.4em;
+  line-height: 2.4em;
+  font-size: 1em;
+  margin-right: 0.6em;
+  vertical-align: middle;
+  border-radius: 50%;
+  color: #00473f;
+  background: #e6c65f;
+}
+#suggestions .suggestions_head h1 {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0;
+  font-size: 2em;
+  line-height: 1.3;
+  color: #e6c65f;
+}
+#suggestions .suggestions_head p {
+  margin: 0.2em 0 0;
+  color: #fff;
+  font-weight: 400;
+}
+
+/* form */
+#suggestions form {
+  margin: 0;
+  padding: 1em 2em 2em;
+}
+#suggestions .suggestions_row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25em;
+}
+#suggestions .suggestions_field {
+  flex: 1 1 15em;
+  min-width: 0;
+}
+#suggestions label {
+  display: block;
+  margin: 1.25em 0 0.4em;
+  color: #00473f;
+}
+#suggestions input,
+#suggestions select,
+#suggestions textarea {
+  width: 100%;
+  margin: 0;
+  padding: 0 0.9em;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  background-color: #f8f9f8;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+#suggestions textarea {
+  padding: 0.7em 0.9em;
+  resize: vertical;
+  min-height: 10em;
+}
+#suggestions input:focus,
+#suggestions select:focus,
+#suggestions textarea:focus {
+  outline: none;
+  border-color: #005f54;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 95, 84, 0.18);
+}
+
+/* result list */
+#suggestions #suggestion_item_list {
+  max-height: 15em;
+  overflow-y: auto;
+  margin: 0.4em 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+}
+#suggestions #suggestion_item_list li {
+  padding: 0;
+}
+#suggestions #suggestion_item_list li:not(:has(button)) {
+  padding: 0.6em 0.9em;
+}
+#suggestions #suggestion_item_list button {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0.6em 0.9em;
+  border: 0;
+  border-radius: 0;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
+}
+#suggestions #suggestion_item_list button:hover,
+#suggestions #suggestion_item_list button:focus {
+  background-color: #eef5f3;
+}
+#suggestions #suggestion_item_list button[aria-pressed="true"] {
+  font-weight: bold;
+  background-color: #fbf4dc;
+}
+#suggestions #suggestion_item_list button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+
+/* selected records */
+#suggestions #suggestion_item_selected {
+  margin: 0.75em 0 0;
+  padding: 0;
+  list-style: none;
+}
+#suggestions #suggestion_item_selected li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  margin-bottom: 0.35em;
+  padding: 0.35em 0.35em 0.35em 0.9em;
+  background: #fbf4dc;
+  border-left: 4px solid #e6c65f;
+  border-radius: 6px;
+}
+#suggestions #suggestion_item_selected button {
+  flex: none;
+  width: 2em;
+  height: 2em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  line-height: 1;
+  letter-spacing: normal;
+  box-shadow: none;
+}
+
+/* send */
+#suggestions button[type="submit"] {
+  width: 100%;
+  margin-top: 1.75em;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  background-color: #005f54;
+  color: #fff !important;
+}
+#suggestions button[type="submit"]:hover,
+#suggestions button[type="submit"]:focus {
+  background-color: #00473f;
+}
+#suggestions button[type="submit"]:disabled {
+  opacity: 0.6;
+}
+#suggestions #suggestions_status {
+  margin: 1em 0 0;
+  text-align: center;
+}
+#suggestions #suggestions_status:empty {
+  display: none;
+}
+#suggestions #suggestions_status.ok {
+  color: #2e7d32;
+}
+#suggestions #suggestions_status.error {
+  color: #b3261e;
+}
+
+/* inside the popup of other sections: no header, footer nor outer spaces */
+#wrapper.suggestions_in_popup {
+  min-height: 100vh;
+}
+#wrapper.suggestions_in_popup #main {
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+}
+#wrapper.suggestions_in_popup #suggestions {
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#wrapper.suggestions_in_popup #main .inner {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+#suggestions input[type="search"] {
+  height: 2.75em;
+}

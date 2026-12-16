@@ -1,2 +1,266 @@
 .biblio_row_wrapper .row_title .pdf:after,.button_icon_simple{width:1em;background-repeat:no-repeat;background-size:contain;cursor:pointer}.button_icon_simple{background-position:center center;height:1em;opacity:.7}.button_icon_simple:active{opacity:.5}.button_icon_simple:hover{opacity:1}section.result{min-height:70vh}.line_value{display:flex;line-height:1em;padding-top:5px;padding-left:10px}.line_value i{color:#bfbfbf;cursor:pointer;align-self:center}.line_value i:hover{color:#e31a0a}.line_value input.input_values{pointer-events:none;border:0;margin-left:5px;width:100%;align-self:center;text-overflow:ellipsis;background-color:transparent;display:block}.biblio_row_wrapper{margin-bottom:.3em;border-bottom:1px solid #dedede;padding-bottom:.3em}.biblio_row_wrapper div,.biblio_row_wrapper h1{font-family:cambria;font-weight:100;line-height:1.4}.biblio_row_wrapper .author{font-variant:small-caps;letter-spacing:1px}.biblio_row_wrapper .author>*{display:inline-block;padding-right:1em}.biblio_row_wrapper .author>.section_id{float:right;padding-right:0}.biblio_row_wrapper .italic{font-style:italic}.biblio_row_wrapper .grey{color:#8c8c8c}.biblio_row_wrapper .row_title{display:flex}.biblio_row_wrapper .row_title .pdf{margin-left:.5em}.biblio_row_wrapper .row_title .pdf:after{content:" ";height:100%;background-image:url(../../assets/images/file-pdf-o.svg);background-position:center;display:block}.biblio_row_wrapper .row_body,.biblio_row_wrapper .row_title{flex-wrap:wrap;white-space:break-spaces}.biblio_row_wrapper .row_url,.form-inline .form-row{display:flex;flex-wrap:wrap}.biblio_row_wrapper .row_url .separator{padding-left:.5em;padding-right:.5em}.biblio_row_wrapper .descriptors a:last-child{border:0}.biblio_row_wrapper .descriptors a:first-child{padding-left:0}.biblio_row_wrapper a.descriptors_link{display:inline-block;padding:0 .35em;margin:.25em .25em .25em 0;color:#be875a!important;border-right:1px solid #be875a;font-size:.8em;border-bottom:none;font-variant:small-caps}.biblio_row_wrapper .transcription br{content:"";margin:2em;display:block;font-size:24%}.biblio_row_wrapper .transcription mark{background-color:#333;color:#fff;padding-left:.15em;padding-right:.15em;border-radius:3px}.biblio_row_wrapper .transcription .occurrence{background-color:#faf7f3;padding:1em;border-radius:8px;margin-top:.25em}.biblio_row_wrapper .transcription .occurrence .page_number{font-weight:300;color:#b7996d}.biblio_row_wrapper .transcription .occurrence .item_transcription{font-size:.85em}.block-expandable,.info_text_block{overflow:hidden;max-height:10000px;transition:max-height 1s ease-in-out}.info_text_block{padding:0;padding-top:1rem}.text-block-separator{width:80%;height:2em;margin:1em auto;position:relative;border-top:1px solid #aaa;border-image-slice:1;border-image-source:linear-gradient(90deg,rgba(255,255,255,0)0,#aaa 25%,#aaa 75%,rgba(255,255,255,0) 100%);cursor:pointer}.separator-arrow{background:url(../../assets/images/arrow.svg)no-repeat bottom center;background-size:contain;transform:rotate(90deg);width:20%;height:40px;margin:0 auto}.contracted-block{max-height:150px}.form-inline .form-row .form-group{flex:0 1 33.33%;align-self:baseline}.form-inline .form-row .form-group.field_operators{flex:1 1 33.33%}.form-inline .form-row .form-group.field_submit{flex:0 0 100%}.form-inline .form-row .operators{padding-right:2em}.pagination.bottom{margin-top:3em}.ui-menu .ui-menu-item{padding-left:0;width:100%;display:flex}.ui-menu .ui-menu-item-wrapper{width:100%;border:0!important;margin:0!important}.ui-widget.ui-widget-content{background-color:#f9f9f9;border:0!important}@media print{.form,nav{display:none!important}#header{padding:0!important}#export_data,#footer,#header{display:none}#wrapper{font-size:50%}#wrapper,.term,a{color:#000!important}.coins_images{width:10vw}.type_container{display:inline-grid!important;grid-template-columns:auto 40%!important;grid-template-rows:auto auto!important;margin-bottom:.5em;margin-top:.5em}@page{size:1200px 1692px}.inner{max-width:100%!important}.inner .contracted-block{max-height:10000px!important}.inner .pagination,.inner .text-block-separator{display:none}}
 /*# sourceMappingURL=biblio.css.map */
+
+/* ===== VISUAL REFRESH (only looks: colors, borders, spacing). Delete from here to the end to go back ===== */
+@media screen {
+
+  /* title */
+  #main .inner > h1 {
+    margin-bottom: 0.25em;
+    color: #111;
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  #main .inner > .golden-separator {
+    height: 3px;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #222 0, #222 7em, #8a8a8a 7em, rgba(138, 138, 138, 0.15) 100%);
+  }
+
+  /* search form card */
+  #main #search_form {
+    margin-top: 1em;
+    padding: 1.25em 1.25em 1em;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  #search_form input[type="text"],
+  #search_form input[type="number"] {
+    border: 1px solid #dde3e2;
+    border-radius: 8px;
+    padding-left: 0.8em;
+    padding-right: 0.8em;
+    background-color: #f8faf9;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  #search_form input[type="text"]:hover,
+  #search_form input[type="number"]:hover {
+    border-color: #b7cbc7;
+  }
+  #search_form input[type="text"]:focus,
+  #search_form input[type="number"]:focus {
+    border-color: #005f54;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 95, 84, 0.16);
+  }
+  #search_form input[type="text"]:not(:placeholder-shown) {
+    border-bottom: 2px solid #be875a;
+  }
+
+  /* space between fields */
+  #search_form .form-row.fields .form-group {
+    margin-bottom: 0.6em;
+  }
+
+  /* buttons */
+  #search_form input[type="submit"],
+  #search_form input[type="button"].button_reset {
+    border-radius: 8px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  #search_form input[type="submit"] {
+    background-color: #005f54;
+    box-shadow: none;
+  }
+  #search_form input[type="submit"]:hover {
+    background-color: #00473f;
+  }
+  #search_form input[type="button"].button_reset {
+    color: #005f54 !important;
+    box-shadow: inset 0 0 0 2px #005f54;
+  }
+  #search_form input[type="button"].button_reset:hover {
+    background-color: rgba(0, 95, 84, 0.08);
+  }
+
+  /* dropdown list of the filters */
+  body ul.ui-autocomplete.ui-widget.ui-widget-content {
+    margin-top: 4px;
+    padding: 0.35em;
+    font-family: "Source Sans Pro", Helvetica, sans-serif;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #dde3e2, 0 10px 28px rgba(0, 0, 0, 0.16);
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper {
+    font-family: inherit;
+    padding: 0.45em 0.8em;
+    border-radius: 6px;
+    color: #444;
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper:hover,
+  body ul.ui-autocomplete .ui-menu-item-wrapper.ui-state-active {
+    background: #e6c65f;
+    color: #000;
+    font-weight: 700;
+  }
+
+  /* one card per reference */
+  #biblio_rows_list .biblio_row_wrapper {
+    margin: 0 0 0.8em;
+    padding: 1em 1.3em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    color: #333;
+    overflow-wrap: anywhere;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  #biblio_rows_list .biblio_row_wrapper:hover {
+    border-color: #e6c65f;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+  }
+  #biblio_rows_list .biblio_row_wrapper div {
+    font-family: "Source Sans Pro", Helvetica, sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  #biblio_rows_list .biblio_row_wrapper .author,
+  #biblio_rows_list .biblio_row_wrapper .author div {
+    color: #8a6a22;
+    font-weight: 700;
+  }
+  #biblio_rows_list .biblio_row_wrapper .row_title .title {
+    color: #111;
+    font-size: 1.15em;
+    font-weight: 700;
+  }
+  #biblio_rows_list .biblio_row_wrapper .grey {
+    color: #666;
+  }
+  #biblio_rows_list .biblio_row_wrapper a.url_data {
+    border: 0;
+    color: #005f54;
+    font-weight: 600;
+  }
+  #biblio_rows_list .biblio_row_wrapper a.url_data:hover {
+    text-decoration: underline;
+  }
+  /* descriptors as tags */
+  #biblio_rows_list .biblio_row_wrapper .descriptors {
+    margin-top: 0.4em;
+  }
+  #biblio_rows_list .biblio_row_wrapper a.descriptors_link {
+    margin: 0.25em 0.35em 0 0;
+    padding: 0.1em 0.8em;
+    border: 0;
+    border-radius: 999px;
+    background: #f4f1e8;
+    color: #6f551b !important;
+    font-size: 0.85em;
+  }
+  #biblio_rows_list .biblio_row_wrapper .field_submit input {
+    border-radius: 8px;
+  }
+}
+
+/* ===== Mobile (only looks) ===== */
+@media screen and (max-width: 842px) {
+  #main .inner > h1 {
+    font-size: 1.7em;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  /* search form: one field per line. 16px avoids the zoom of iPhone on focus */
+  #main #search_form {
+    padding: 1em 0.85em 0.85em;
+  }
+  #search_form .form-row.fields {
+    display: flex;
+    flex-direction: column;
+  }
+  #search_form .form-row.fields .form-group {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #search_form input[type="text"],
+  #search_form input[type="number"] {
+    width: 100%;
+    font-size: 16px;
+  }
+  #search_form .range_slider input.range_slider_value {
+    width: 4.6em;
+  }
+  #search_form .form-group.button_submit {
+    display: flex;
+    gap: 0.6em;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #search_form .form-group.button_submit input {
+    letter-spacing: 0.12em;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    opacity: 1;
+  }
+
+  #main #search_form .form-group.field_submit {
+    padding: 0;
+  }
+  #main #search_form .form-group.field_submit input {
+    width: 100%;
+  }
+  #biblio_rows_list .biblio_row_wrapper {
+    padding: 0.85em 0.9em;
+  }
+}
+
+/* ===== "Operador global" inside the form card (only looks) ===== */
+@media screen {
+  /* the operator is floated: keep it inside the white card */
+  #main #search_form {
+    display: flow-root;
+  }
+}
+@media screen and (max-width: 842px) {
+  #search_form .form-group.field_operators {
+    float: none;
+    clear: both;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0.85em 0 0;
+    padding: 0.75em 0 0;
+    border-top: 1px solid #eeebe3;
+  }
+  #search_form .field_operators span.operators {
+    margin: 0 auto 0 0;
+    padding: 0;
+    font-weight: 600;
+    color: #444;
+  }
+  /* hidden native radio: out of the flow so it does not move the labels */
+  #search_form .field_operators input[type="radio"] {
+    position: absolute;
+  }
+  #search_form .field_operators label {
+    margin: 0 0 0 0.5em;
+    padding-right: 0.25em;
+    line-height: 1.8em;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  #search_form .field_operators span.operators {
+    white-space: nowrap;
+    font-size: 0.85em;
+  }
+}
+
+/* no empty space under the button inside the card */
+@media screen {
+  #main #search_form .form-row.fields {
+    margin-bottom: 0;
+  }
+}

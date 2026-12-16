@@ -129,3 +129,1299 @@
 		}
 
 	}
+
+/* ===== VISUAL REFRESH (only looks: colors, borders, spacing). Delete from here to the end to go back ===== */
+@media screen {
+
+  /* search form card */
+  #form_container #search_form {
+    margin-top: 1em;
+    padding: 1.25em 1.25em 1em;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  #search_form input[type="text"],
+  #search_form input[type="number"] {
+    border: 1px solid #dde3e2;
+    border-radius: 8px;
+    padding-left: 0.8em;
+    padding-right: 0.8em;
+    background-color: #f8faf9;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  #search_form input[type="text"]:hover,
+  #search_form input[type="number"]:hover {
+    border-color: #b7cbc7;
+  }
+  #search_form input[type="text"]:focus,
+  #search_form input[type="number"]:focus {
+    border-color: #005f54;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 95, 84, 0.16);
+  }
+  #search_form input[type="text"]:not(:placeholder-shown) {
+    border-bottom: 2px solid #be875a;
+  }
+
+  /* space between fields */
+  #search_form .form-row.fields .form-group {
+    margin-bottom: 0.6em;
+  }
+
+  /* buttons */
+  #search_form input[type="submit"],
+  #search_form input[type="button"].button_reset {
+    border-radius: 8px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  #search_form input[type="submit"] {
+    background-color: #005f54;
+    box-shadow: none;
+  }
+  #search_form input[type="submit"]:hover {
+    background-color: #00473f;
+  }
+  #search_form input[type="button"].button_reset {
+    color: #005f54 !important;
+    box-shadow: inset 0 0 0 2px #005f54;
+  }
+  #search_form input[type="button"].button_reset:hover {
+    background-color: rgba(0, 95, 84, 0.08);
+  }
+
+  /* dropdown list of the filters */
+  body ul.ui-autocomplete.ui-widget.ui-widget-content {
+    margin-top: 4px;
+    padding: 0.35em;
+    font-family: "Source Sans Pro", Helvetica, sans-serif;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #dde3e2, 0 10px 28px rgba(0, 0, 0, 0.16);
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper {
+    font-family: inherit;
+    padding: 0.45em 0.8em;
+    border-radius: 6px;
+    color: #444;
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper:hover,
+  body ul.ui-autocomplete .ui-menu-item-wrapper.ui-state-active {
+    background: #e6c65f;
+    color: #000;
+    font-weight: 700;
+  }
+
+  #form_container #search_form:not(.hide) {
+    display: flow-root;
+  }
+  #search_form .golden-separator {
+    display: none;
+  }
+
+  /* magnifier that opens the search */
+  #main .inner > h1 .search_icon {
+    box-sizing: content-box;
+    width: 0.65em;
+    height: 0.65em;
+    padding: 0.3em;
+    border-radius: 50%;
+    background: #f1efe8;
+    opacity: 0.85;
+  }
+  #main .inner > h1 .search_icon:hover {
+    background: #e6c65f;
+    opacity: 1;
+  }
+
+  /* map */
+  #main .map_container.map {
+    box-sizing: border-box;
+    margin-top: 1em;
+    border: 1px solid #e4e1d8;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+    isolation: isolate; /* the map stays under menus and dropdowns */
+  }
+  #main .map_container.map.leaflet-fullscreen-on {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  #main .map_container .leaflet-popup-content-wrapper {
+    border-radius: 12px;
+  }
+  #main .map_container .custom-cluster {
+    border-color: #005f54;
+  }
+
+  /* heading of the selected place */
+  #rows_container .container_title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 1.5em;
+  }
+  #rows_container .container_title .line-tittle {
+    padding-top: 0;
+  }
+  #rows_container .link_ceca {
+    border: 0;
+    color: #8a6a22 !important;
+    font-weight: 700;
+    font-variant: small-caps;
+  }
+  #rows_container .link_ceca:hover {
+    color: #000 !important;
+  }
+  /* arrows that open the path and the coins */
+  #rows_container .container_title .imagen,
+  #rows_container .container_text_rows .imagen_text_rows {
+    box-sizing: content-box;
+    width: 1em;
+    height: 1em;
+    padding: 0.45em;
+    border-radius: 50%;
+    background-color: #f1efe8;
+    cursor: pointer;
+  }
+  #rows_container .container_title .imagen:hover,
+  #rows_container .container_text_rows .imagen_text_rows:hover {
+    background-color: #e6c65f;
+  }
+  #rows_container .line-tittle.mid {
+    margin-top: 0.6em;
+    padding: 0.5em 1em;
+    border-radius: 10px;
+    background: #f4f1e8;
+    color: #5c4716;
+    font-size: 1.1em !important;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  #rows_container .container_text_rows {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    margin-top: 0.8em;
+  }
+  #rows_container .title_text_rows {
+    margin: 0;
+    padding: 0;
+    color: #111;
+    font-weight: 700;
+  }
+
+  /* findspot tree: one card per level. !important: indent and size are written inline */
+  #rows_container .container_prueba {
+    margin-top: 0.8em;
+    padding: 0.8em 1em !important;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+  #rows_container .container_prueba .container_prueba {
+    background: #faf8f2;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  #rows_container .info_link {
+    border: 0;
+    color: #111;
+    font-size: 1.25rem !important;
+    overflow-wrap: anywhere;
+  }
+  #rows_container .container_prueba .container_prueba > .info_link {
+    color: #2d8525;
+    font-size: 1.1rem !important;
+  }
+
+  /* coins */
+  #rows_container .container_rows {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18em), 1fr));
+    gap: 0.9em;
+    margin-top: 0.8em;
+    padding-left: 0 !important; /* written inline by the script */
+  }
+  #rows_container .info_coin {
+    box-sizing: border-box;
+    min-width: 0;
+    height: 100%;
+    padding: 0.8em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  #rows_container .info_coin:hover {
+    border-color: #e6c65f;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+  }
+  #rows_container .info_coin > .container_images {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5em;
+    padding: 0 0 0.6em;
+  }
+  #rows_container .info_coin > .container_images > img {
+    padding: 0;
+  }
+  #rows_container .container_data {
+    box-sizing: border-box;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4em;
+    min-height: 0;
+    padding: 0.6em 0;
+    border: 0;
+    border-top: 1px solid #eeebe3;
+    font-size: 0.85em;
+    color: #333;
+  }
+  #rows_container .container_data > span {
+    max-height: none;
+    margin: 0;
+    padding: 0.35em;
+    background: #faf8f2;
+    border-radius: 8px;
+    line-height: 1.35;
+  }
+  #rows_container .info_coin > .findspot,
+  #rows_container .info_coin > .type {
+    display: block;
+    width: 100%;
+    margin: 0.25em 0 0;
+    color: #333;
+    font-size: 0.9em;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+  #rows_container .container_links {
+    margin-top: auto;
+    padding-top: 0.6em;
+  }
+  #rows_container .type_link {
+    display: inline-block;
+    padding: 0.15em 1.4em;
+    border: 0;
+    border-radius: 999px;
+    background: #005f54;
+    color: #fff;
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  #rows_container .type_link:hover {
+    background: #00473f;
+    color: #fff;
+  }
+}
+
+/* ===== Mobile (only looks) ===== */
+@media screen and (max-width: 842px) {
+  #main .inner > h1 {
+    font-size: 1.7em;
+  }
+  #main .map_container.map {
+    height: 55vh;
+  }
+  #rows_container .container_prueba {
+    padding: 0.65em 0.6em !important;
+  }
+  #rows_container .info_link {
+    font-size: 1.05rem !important;
+  }
+}
+
+/* title (this page loads the styles in another order), readable text, full width map (only looks) */
+@media screen {
+
+  /* title */
+  #main .inner > h1 {
+    margin-bottom: 0.25em;
+    color: #111;
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  #main .inner > .golden-separator {
+    height: 3px;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #222 0, #222 7em, #8a8a8a 7em, rgba(138, 138, 138, 0.15) 100%);
+  }
+
+  #main .map_container.map {
+    border-width: 1px 0;
+    border-radius: 0;
+  }
+  #rows_container .container_title .line-tittle {
+    color: #005f54;
+    font-weight: 700;
+  }
+  #rows_container .container_data > span {
+    display: block;
+    overflow: visible;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+}
+@media screen and (max-width: 842px) {
+  #main .inner > h1 {
+    font-size: 1.7em;
+  }
+  /* collection in its own line so the name is not cut */
+  #rows_container .container_data {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #rows_container .container_data > .catalogue_type {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  #search_form .field_operators span.operators {
+    white-space: nowrap;
+    font-size: 0.85em;
+  }
+}
+
+/* "Ceca :" and the name on the same line. #main: beats the older rule that pads .line-tittle */
+@media screen {
+  #main #rows_container .container_title {
+    align-items: baseline;
+  }
+  #main #rows_container .container_title .line-tittle,
+  #main #rows_container .container_title .link_ceca {
+    margin: 0;
+    padding: 0;
+    line-height: 1.3;
+  }
+  #main #rows_container .container_title .imagen {
+    align-self: center;
+    transform: none;
+  }
+}
+
+@media screen {
+  #main #rows_container .container_title {
+    margin-bottom: 0.6em;
+  }
+  #main #rows_container .container_text_rows .imagen_text_rows {
+    transform: none;
+  }
+}
+
+
+/* ===== Full page map in the style of other web maps (class added by map_popup.js) ===== */
+@media screen {
+  body.map_fullpage #header {
+    display: none;
+  }
+  body.map_fullpage #wrapper,
+  body.map_fullpage #main {
+    margin: 0;
+    padding: 0;
+  }
+  body.map_fullpage #footer {
+    margin-top: 0;
+  }
+
+  /* first screen: the map. A strip of the footer stays visible below, to scroll to it */
+  body.map_fullpage #main .inner {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: calc(100vh - 70px);
+    min-height: 460px;
+    margin: 0;
+    padding: 0;
+  }
+  body.map_fullpage #main .map_container.map {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: 72px;
+    right: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    resize: none;
+  }
+
+  /* side bar */
+  body.map_fullpage #map_rail {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2em;
+    padding-top: 0.5em;
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.12);
+  }
+  body.map_fullpage #map_rail a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+    padding: 0.6em 0.1em;
+    border: 0;
+    color: #444;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+  }
+  body.map_fullpage #map_rail a i {
+    font-size: 19px;
+  }
+  body.map_fullpage #map_rail a:hover {
+    background: #f1efe8;
+    color: #005f54;
+  }
+
+  /* search bar */
+  body.map_fullpage #main .inner > h1 {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    left: 84px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 368px;
+    height: 48px;
+    margin: 0;
+    padding: 0 8px 0 18px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    font-size: 0;
+    cursor: pointer;
+  }
+  body.map_fullpage #main .inner > h1::before {
+    content: "Buscar en NumisMaps";
+    color: #777;
+    font-size: 16px;
+    font-weight: 400;
+    font-variant: normal;
+    letter-spacing: 0;
+  }
+  body.map_fullpage #main .inner > h1 .search_icon {
+    float: none;
+    top: 0;
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    padding: 8px;
+    background: transparent;
+  }
+  body.map_fullpage #main .inner > h1 .search_icon:hover {
+    background: #f1efe8;
+  }
+
+  /* search window, under the bar */
+  body.map_fullpage #form_container {
+    position: absolute;
+    z-index: 4;
+    top: 68px;
+    left: 84px;
+    width: 368px;
+    max-width: calc(100% - 96px);
+  }
+  body.map_fullpage #form_container #search_form {
+    max-height: calc(100vh - 160px);
+    border-radius: 16px;
+  }
+
+  /* layer filters */
+  body.map_fullpage #map_chips {
+    position: absolute;
+    z-index: 2;
+    top: 18px;
+    left: 468px;
+    right: 80px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  body.map_fullpage #map_chips button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.45em;
+    height: 36px;
+    margin: 0;
+    padding: 0 1em;
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+    color: #222 !important;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 36px;
+    text-transform: none;
+    cursor: pointer;
+  }
+  body.map_fullpage #map_chips button::before {
+    content: "\25CF";
+    font-size: 18px;
+  }
+  body.map_fullpage #map_chips .chip_ceca::before {
+    content: "\2605";
+    color: #e11d0f;
+  }
+  body.map_fullpage #map_chips .chip_hallazgo::before {
+    color: #fbb216;
+  }
+  body.map_fullpage #map_chips .chip_complejo::before {
+    content: "\2234";
+    color: #e59a00;
+    font-weight: 900;
+  }
+  body.map_fullpage #map_chips button.off {
+    background: #eee;
+    color: #888 !important;
+    text-decoration: line-through;
+  }
+  body.map_fullpage #map_chips button.off::before {
+    color: #aaa;
+  }
+
+  /* map controls: the chips replace the legend, layers bottom left, zoom bottom right */
+  body.map_fullpage .map_container .leaflet-legend {
+    display: none;
+  }
+  body.map_fullpage .map_container .leaflet-top.leaflet-right {
+    top: auto;
+    right: auto;
+    bottom: 12px;
+    left: 4px;
+  }
+  body.map_fullpage .map_container .leaflet-top.leaflet-right .leaflet-control {
+    float: left;
+    margin-left: 10px;
+  }
+  body.map_fullpage .map_container .leaflet-control-layers {
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  body.map_fullpage #form_container #search_form {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 2.6em 1em 1em;\n    overflow-y: auto;\n    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);\n  }\n  body.map_fullpage #search_form .form-row.fields {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  body.map_fullpage #search_form .form-row.fields .form-group {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+  body.map_fullpage #search_form input[type="text"] {
+    width: 100%;
+    font-size: 16px;
+  }
+  body.map_fullpage #search_form .form-group.button_submit {
+    display: flex;
+    width: 100%;
+    padding: 0;
+  }
+  body.map_fullpage #search_form .form-group.button_submit input {
+    flex: 1 1 0;
+  }
+  body.map_fullpage #search_form .form-group.field_operators {
+    float: none;
+    clear: both;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0.8em 0 0;
+    padding: 0.7em 0 0;
+    border-top: 1px solid #eeebe3;
+  }
+  body.map_fullpage #search_form .field_operators span.operators {
+    margin: 0 auto 0 0;
+    padding: 0;
+  }
+  body.map_fullpage #search_form .field_operators input[type="radio"] {
+    position: absolute;
+  }
+
+  /* results window */
+  body.map_fullpage #map_sheet {
+    position: fixed;
+    z-index: 5;
+    bottom: 0;
+    left: 50%;
+    width: min(1100px, calc(100% - 16px));
+    transform: translate(-50%, 105%);
+    visibility: hidden;
+    background: #fdfdfb;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 34px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, visibility 0.3s;
+  }
+  body.map_fullpage #map_sheet.open {
+    transform: translate(-50%, 0);
+    visibility: visible;
+  }
+  body.map_fullpage #map_sheet #rows_container {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 0;
+    max-height: 52vh;
+    margin: 0;
+    padding: 0.4em 1.25em 1.25em;
+    overflow-y: auto;
+  }
+  body.map_fullpage #map_sheet #rows_container .container_title {
+    margin-top: 0.4em;
+    padding-right: 3em;
+  }
+
+  /* close buttons */
+  body.map_fullpage .map_popup_close {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    right: 8px;
+    width: 34px;
+    min-width: 0;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #f1efe8;
+    box-shadow: none;
+    color: #222 !important;
+    font-size: 22px;
+    line-height: 34px;
+    cursor: pointer;
+  }
+  body.map_fullpage .map_popup_close:hover {
+    background: #e6c65f;
+  }
+  body.map_fullpage #form_container:not(:has(#search_form:not(.hide))) .close_search {
+    display: none;
+  }
+
+  /* controls as in other maps: zoom at the bottom right */
+  body.map_fullpage .map_container .leaflet-top.leaflet-left {
+    top: auto;
+    left: auto;
+    right: 4px;
+    bottom: 28px;
+  }
+  body.map_fullpage .map_container .leaflet-bar {
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+@media screen and (max-width: 842px) {
+  body.map_fullpage #map_sheet {
+    width: 100%;
+  }
+  body.map_fullpage #map_sheet #rows_container {
+    max-height: 60vh;
+    padding: 0.4em 0.7em 1em;
+  }
+
+  /* phones: only the menu button of the side bar, next to the search bar */
+  body.map_fullpage #main .map_container.map {
+    left: 0;
+  }
+  body.map_fullpage #map_rail {
+    top: 12px;
+    bottom: auto;
+    left: 8px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  body.map_fullpage #map_rail a {
+    justify-content: center;
+    min-height: 48px;
+    padding: 0;
+  }
+  body.map_fullpage #map_rail a span,
+  body.map_fullpage #map_rail a:not(:first-child) {
+    display: none;
+  }
+  body.map_fullpage #main .inner > h1 {
+    left: 64px;
+    width: calc(100% - 72px);
+  }
+  body.map_fullpage #form_container {
+    left: 8px;
+    max-width: calc(100% - 16px);
+  }
+  body.map_fullpage #map_chips {
+    top: 70px;
+    left: 8px;
+    right: 8px;
+  }
+}
+
+/* no gap where the header was, and full width. !important: beats the general page rules */
+@media screen {
+  body.map_fullpage #wrapper > #main {
+    justify-self: stretch;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* the results window goes over the footer and its round logo */
+@media screen {
+  body.map_fullpage #map_sheet {
+    z-index: 1000;
+  }
+}
+
+/* no footer: the map takes the whole window */
+@media screen {
+  body.map_fullpage {
+    overflow: hidden;
+  }
+  body.map_fullpage #footer {
+    display: none;
+  }
+  body.map_fullpage #wrapper > #main .inner {
+    height: 100vh;
+    height: 100dvh; /* phones: the space really visible */
+    min-height: 0;
+  }
+  body.map_fullpage #form_container #search_form {
+    max-height: calc(100vh - 90px);
+  }
+}
+
+/* only the sponsor logos, in a small box at the bottom right */
+@media screen {
+  body.map_fullpage #footer {
+    display: block;
+    position: fixed;
+    z-index: 3;
+    top: auto;
+    right: 10px;
+    bottom: 22px;
+    left: auto;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 6px 10px;
+    background: #005f54;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  body.map_fullpage #footer::before,
+  body.map_fullpage #footer::after,
+  body.map_fullpage #footer > .section-left,
+  body.map_fullpage #footer > .section-center {
+    display: none;
+  }
+  body.map_fullpage #footer > .section-right {
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+  body.map_fullpage #footer .section-right ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  body.map_fullpage #footer .section-right ul li {
+    display: flex;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+  body.map_fullpage #footer .section-right ul li a {
+    display: flex;
+    width: auto;
+    height: auto;
+    border: 0;
+  }
+  body.map_fullpage #footer .section-right ul li a img,
+  body.map_fullpage #footer .section-right ul li a img.small-img {
+    width: auto;
+    height: 34px;
+    max-width: none;
+    max-height: none;
+  }
+  /* zoom above the logos */
+  body.map_fullpage .map_container .leaflet-top.leaflet-left {
+    bottom: 84px;
+  }
+}
+@media screen and (max-width: 842px) {
+  body.map_fullpage #footer {
+    right: 6px;
+    padding: 4px 8px;
+  }
+  body.map_fullpage #footer .section-right ul {
+    gap: 8px;
+  }
+  body.map_fullpage #footer .section-right ul li a img,
+  body.map_fullpage #footer .section-right ul li a img.small-img {
+    height: 24px;
+  }
+  body.map_fullpage .map_container .leaflet-top.leaflet-left {
+    bottom: 70px;
+  }
+}
+
+/* map buttons (zoom, drawing tools, save) in one horizontal row */
+@media screen {
+  body.map_fullpage .map_container .leaflet-top.leaflet-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: calc(100% - 20px);
+  }
+  body.map_fullpage .map_container .leaflet-top.leaflet-left .leaflet-control {
+    float: none;
+    clear: none;
+    margin: 0 6px 0 0;
+  }
+  body.map_fullpage .map_container .leaflet-top.leaflet-left .leaflet-bar {
+    display: flex;
+    flex-direction: row;
+  }
+  body.map_fullpage .map_container .leaflet-top.leaflet-left .leaflet-bar > a {
+    float: none;
+    flex: 0 0 auto;
+    border-bottom: 0;
+    border-right: 1px solid #ddd;
+    border-radius: 0;
+  }
+  body.map_fullpage .map_container .leaflet-top.leaflet-left .leaflet-bar > a:last-child {
+    border-right: 0;
+  }
+  body.map_fullpage .map_container .leaflet-draw {
+    display: flex;
+    gap: 8px;
+  }
+  body.map_fullpage .map_container .leaflet-draw-section {
+    position: relative;
+  }
+  body.map_fullpage .map_container .leaflet-draw-toolbar {
+    margin-top: 0;
+  }
+  /* the menu of each drawing tool opens above the row */
+  body.map_fullpage .map_container .leaflet-draw-actions {
+    top: auto !important;
+    bottom: calc(100% + 8px);
+    left: auto;
+    right: 0;
+    white-space: nowrap;
+  }
+}
+
+/* the four logos always in one row, also on narrow screens (footer.css puts two per row) */
+@media screen {
+  body.map_fullpage #footer .section-right ul {
+    flex-wrap: nowrap;
+  }
+  body.map_fullpage #footer .section-right ul li {
+    flex: 0 0 auto;
+    max-width: none;
+  }
+}
+
+/* bigger layer buttons */
+@media screen {
+  body.map_fullpage #map_chips {
+    top: 13px;
+    right: 140px;
+  }
+  body.map_fullpage #map_chips button {
+    height: 46px;
+    padding: 0 1.25em;
+    border-radius: 23px;
+    font-size: 16px;
+    line-height: 46px;
+  }
+  body.map_fullpage #map_chips button::before {
+    font-size: 24px;
+  }
+
+  /* NumisData logo as a medal, top right */
+  body.map_fullpage #map_logo {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 112px;
+    height: 112px;
+    border: 3px solid #eabd0d;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #0b7d6f, #005f54 55%, #00443c);
+    box-shadow: 0 0 0 4px #005f54, 0 6px 18px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+  }
+  body.map_fullpage #map_logo:hover {
+    transform: scale(1.08) rotate(-6deg);
+  }
+  body.map_fullpage #map_logo img {
+    width: auto;
+    height: 80px;
+  }
+}
+@media screen and (max-width: 842px) {
+  body.map_fullpage #map_chips {
+    top: 70px;
+    right: 8px;
+  }
+  body.map_fullpage #map_chips button {
+    height: 42px;
+    padding: 0 0.8em;
+    font-size: 14px;
+    line-height: 42px;
+  }
+  body.map_fullpage #map_chips button::before {
+    font-size: 21px;
+  }
+  body.map_fullpage #map_logo {
+    top: 128px;
+    right: 12px;
+    width: 72px;
+    height: 72px;
+    border-width: 2px;
+  }
+  body.map_fullpage #map_logo img {
+    height: 51px;
+  }
+}
+
+/* +, - and x drawn with lines, so they are exactly centered whatever the font */
+@media screen {
+  body.map_fullpage #form_container #search_form {
+    margin-top: 0 !important;
+  }
+  body.map_fullpage .map_popup_close {
+    font-size: 0;
+    line-height: 0;
+    text-indent: 0;
+  }
+  body.map_fullpage .map_popup_close::before,
+  body.map_fullpage .map_popup_close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 2px;
+    margin: -1px 0 0 -8px;
+    border-radius: 1px;
+    background: #222;
+    transform: rotate(45deg);
+  }
+  body.map_fullpage .map_popup_close::after {
+    transform: rotate(-45deg);
+  }
+  body.map_fullpage .map_container .leaflet-control-zoom a.leaflet-control-zoom-in,
+  body.map_fullpage .map_container .leaflet-control-zoom a.leaflet-control-zoom-out {
+    width: 34px;
+    height: 34px;
+    font-size: 0;
+    text-indent: 0;
+    background-color: #fff;
+    background-image: linear-gradient(#222, #222), linear-gradient(#222, #222);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 14px 2px, 2px 14px;
+  }
+  body.map_fullpage .map_container .leaflet-control-zoom a.leaflet-control-zoom-out {
+    background-size: 14px 2px, 0 0;
+  }
+  body.map_fullpage .map_container .leaflet-control-zoom a.leaflet-disabled {
+    opacity: 0.45;
+  }
+}
+
+/* no search bar: the form is shown directly, at the top */
+@media screen {
+  body.map_fullpage #form_container {
+    top: 12px;
+  }
+  body.map_fullpage:not(.map_search_closed) #search_form.hide {
+    display: block !important;
+  }
+  body.map_fullpage #form_container #search_form {
+    max-height: calc(100vh - 90px);
+  }
+  body.map_fullpage #form_container .close_search {
+    display: block !important;
+    top: 8px;
+  }
+  body.map_fullpage.map_search_closed #form_container {
+    display: none;
+  }
+  body.map_fullpage #main .inner > h1 {
+    display: none;
+  }
+  body.map_fullpage.map_search_closed #main .inner > h1 {
+    display: flex;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  body.map_fullpage.map_search_closed #main .inner > h1::before {
+    display: none;
+  }
+  body.map_fullpage.map_search_closed #main .inner > h1 .search_icon {
+    margin: 0;
+  }
+}
+@media screen and (max-width: 842px) {
+  body.map_fullpage #form_container {
+    top: 68px;
+  }
+  body.map_fullpage.map_search_closed #main .inner > h1 {
+    top: 12px;
+    left: 64px;
+  }
+}
+
+/* layer buttons next to the magnifier; they slide aside when the form opens */
+@media screen {
+  body.map_fullpage #map_chips {
+    transition: left 0.3s ease;
+  }
+  /* the "Complejos" symbol drawn as three dots, as big as the other two */
+  body.map_fullpage #map_chips .chip_complejo::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 22px;
+    height: 20px;
+    background:
+      radial-gradient(circle closest-side, #e59a00 92%, transparent) 50% 0 / 11px 11px no-repeat,
+      radial-gradient(circle closest-side, #e59a00 92%, transparent) 0 100% / 11px 11px no-repeat,
+      radial-gradient(circle closest-side, #e59a00 92%, transparent) 100% 100% / 11px 11px no-repeat;
+  }
+  body.map_fullpage #map_chips .chip_complejo.off::before {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+}
+@media screen and (min-width: 843px) {
+  body.map_fullpage.map_search_closed #map_chips {
+    left: 144px;
+  }
+}
+
+/* the search form appears smoothly, growing from the magnifier.
+   A CSS animation starts each time the form goes from hidden to shown */
+@keyframes map_form_in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body.map_fullpage #form_container {
+    transform-origin: 24px 24px;
+    animation: map_form_in 0.28s ease-out;
+  }
+}
+
+/* clicked content as a side panel, like the place card of other web maps */
+@media screen {
+  body.map_fullpage #map_sheet {
+    display: flex;
+    flex-direction: column;
+    top: 0;
+    bottom: 0;
+    left: 72px;
+    width: 408px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 0;
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  body.map_fullpage #map_sheet.open {
+    opacity: 1;
+    transform: none;
+  }
+  body.map_fullpage #map_sheet .close_sheet {
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  }
+  body.map_fullpage #main #map_sheet #rows_container {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    width: 100%;
+    max-height: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0 0 1.5em;
+    overflow-y: auto;
+    font-size: 1em;
+  }
+  /* title */
+  body.map_fullpage #main #map_sheet #rows_container .container_title {
+    margin: 0;
+    padding: 16px 24px 12px;
+  }
+  body.map_fullpage #main #map_sheet #rows_container .container_title .line-tittle,
+  body.map_fullpage #main #map_sheet #rows_container .container_title .link_ceca {
+    padding: 0;
+    color: #1f1f1f;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  body.map_fullpage #main #map_sheet #rows_container .golden-separator {
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: #e3e3e3;
+  }
+  /* rows separated by lines */
+  body.map_fullpage #main #map_sheet #rows_container .line-tittle.mid {
+    margin: 0 !important;
+    padding: 14px 24px;
+    border-bottom: 1px solid #e3e3e3;
+    border-radius: 0;
+    background: none;
+    color: #333;
+    font-size: 15px;
+    font-weight: 400;
+  }
+  body.map_fullpage #main #map_sheet #rows_container .line-tittle.mid::before {
+    content: "\f041";
+    display: inline-block;
+    width: 34px;
+    color: #007b83;
+    font-family: FontAwesome;
+    font-size: 20px;
+  }
+  body.map_fullpage #main #map_sheet #rows_container .container_text_rows {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 12px 20px 12px 24px;
+    border-bottom: 1px solid #e3e3e3;
+  }
+  body.map_fullpage #main #map_sheet #rows_container .title_text_rows {
+    margin: 0;
+    color: #1f1f1f;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  body.map_fullpage #main #map_sheet #rows_container .container_rows {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 0;
+    padding: 16px 18px;
+  }
+}
+@media screen and (min-width: 843px) {
+  body.map_fullpage:has(#map_sheet.open) #map_chips {
+    left: 492px;
+  }
+}
+/* phones: the same card coming from the bottom */
+@media screen and (max-width: 842px) {
+  body.map_fullpage #map_sheet {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: 68vh;
+    height: 68dvh;
+    border-radius: 18px 18px 0 0;
+    transform: translateY(24px);
+  }
+}
+
+/* coin cards inside the panel: same space at both sides (the script writes a left padding) */
+@media screen {
+  body.map_fullpage #main #map_sheet #rows_container .container_rows {
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: 18px !important;
+  }
+}
+
+/* no picture: room for the close button beside the title */
+@media screen {
+  body.map_fullpage #main #map_sheet #rows_container .container_title {
+    padding: 18px 58px 14px 24px;
+  }
+}
+
+/* with the side panel open, the magnifier, the form and the layer buttons move to its right */
+@media screen and (min-width: 843px) {
+  body.map_fullpage #main .inner > h1,
+  body.map_fullpage #form_container {
+    transition: left 0.3s ease;
+  }
+  body.map_fullpage:has(#map_sheet.open) #main .inner > h1,
+  body.map_fullpage:has(#map_sheet.open) #form_container {
+    left: 492px;
+  }
+  body.map_fullpage.map_search_closed:has(#map_sheet.open) #map_chips {
+    left: 552px;
+  }
+  body.map_fullpage:not(.map_search_closed):has(#map_sheet.open) #map_chips {
+    left: 876px;
+  }
+}

@@ -1925,3 +1925,330 @@
 	input[type=range]:focus::-ms-fill-upper {
 	  background: #9A905D;
 	}
+
+/* ===== Full screen menu, VISUAL REFRESH (only looks). Delete from here to go back ===== */
+@media screen {
+  body #menu {
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    transform: translateY(-2.5em);
+    opacity: 0;
+    transition: transform 0.35s ease, opacity 0.35s ease, visibility 0.35s;
+    background: radial-gradient(circle at 50% 0, #007563 0, #005f54 35%, #002f29 100%);
+    color: #fff;
+  }
+  body.is-menu-visible #menu {
+    transform: none;
+    opacity: 1;
+  }
+  body #menu > .inner {
+    box-sizing: border-box;
+    padding: 1.6em max(1.4em, calc((100% - 72em) / 2)) 3em;
+  }
+
+  /* language: top left */
+  body #menu .lang_globe {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.45em 1.1em;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 2em;
+  }
+  body #menu .lang_globe:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  body #menu > .inner > .page_lang_selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 0.8em 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  body #menu > .inner > .page_lang_selector.hide {
+    display: none;
+  }
+  body #menu > .inner > .page_lang_selector > li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  body #menu > .inner > .page_lang_selector a {
+    display: block;
+    padding: 0.2em 0.9em;
+    border: 0;
+    border-radius: 2em;
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+  }
+  body #menu > .inner > .page_lang_selector a:hover,
+  body #menu > .inner > .page_lang_selector .selected {
+    background: #e6c65f;
+    color: #003b34 !important;
+  }
+
+  body #menu > .inner > h2 {
+    margin: 0.8em 0 1.2em;
+    padding-bottom: 0.6em;
+    border: 0;
+    background: linear-gradient(#e6c65f, #e6c65f) center bottom / 4em 4px no-repeat;
+    color: #fff;
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-align: center;
+  }
+
+  /* groups side by side; loose entries (Inicio, NumisMaps...) as buttons below */
+  body #menu > .inner > ul.links.root {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 1.4em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  body #menu > .inner > ul.links.root::before {
+    content: "";
+    order: 2;
+    flex: 0 0 100%;
+  }
+  body #menu > .inner > ul.links.root > li {
+    order: 3;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  body #menu > .inner > ul.links.root > li:has(> ul) {
+    order: 1;
+    flex: 1 1 17em;
+    box-sizing: border-box;
+    padding: 1.4em 1em;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(230, 198, 95, 0.3);
+    border-radius: 20px;
+  }
+  body #menu li .unactive {
+    display: block;
+    margin: 0 0 0.8em;
+    padding: 0 0.8em 0.7em;
+    border-bottom: 2px solid rgba(230, 198, 95, 0.45);
+    color: #e6c65f;
+    font-size: 1.05em;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 1;
+  }
+  body #menu ul.links_inside {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  body #menu ul.links_inside li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  body #menu ul.links li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    margin: 0 0 3px;
+    padding: 0.55em 0.8em;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1.25em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    opacity: 1;
+    transition: background-color 0.2s, color 0.2s, padding 0.2s;
+  }
+  body #menu ul.links_inside li a::after {
+    content: "\203A";
+    font-size: 1.3em;
+    line-height: 1;
+    opacity: 0.5;
+  }
+  body #menu ul.links li a:hover,
+  body #menu ul.links li a:focus-visible {
+    background: #e6c65f;
+    color: #003b34 !important;
+  }
+  body #menu ul.links_inside li a:hover {
+    padding-left: 1.3em;
+  }
+  body #menu > .inner > ul.links.root > li:not(:has(> ul)) > a {
+    justify-content: center;
+    min-width: 11em;
+    margin: 0;
+    border: 1px solid #e6c65f;
+    border-radius: 3em;
+  }
+
+  /* close button: round, top right */
+  body #menu > .close {
+    top: 1.2em;
+    right: 1.2em;
+    left: auto;
+    width: 3.2em;
+    height: 3.2em;
+    text-indent: 4em;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+}
+@media screen and (max-width: 736px) {
+  body #menu > .inner > h2 {
+    font-size: 1.7em;
+  }
+  body #menu > .inner > ul.links.root {
+    gap: 0.9em;
+  }
+  body #menu > .inner > ul.links.root > li:has(> ul) {
+    flex-basis: 100%;
+  }
+  body #menu ul.links li a {
+    font-size: 1.1em;
+  }
+  body #menu > .close {
+    top: 1em;
+    right: 1em;
+    width: 2.6em;
+    height: 2.6em;
+  }
+}
+
+/* wide screens: compact, so the whole menu is seen without scrolling */
+@media screen and (min-width: 737px) {
+  body #menu > .inner {
+    padding-top: 1.2em;
+    padding-bottom: 1.5em;
+  }
+  body #menu > .inner > h2 {
+    margin: -1.2em 0 0.8em;
+    font-size: 2em;
+  }
+  body #menu li .unactive {
+    margin-bottom: 0.5em;
+    padding-bottom: 0.5em;
+  }
+  body #menu > .inner > ul.links.root {
+    gap: 1.1em;
+  }
+  body #menu > .inner > ul.links.root > li:has(> ul) {
+    padding: 1em 0.9em;
+  }
+  body #menu ul.links li a {
+    margin-bottom: 1px;
+    padding-top: 0.3em;
+    padding-bottom: 0.3em;
+    font-size: 1.15em;
+  }
+}
+
+/* menu colours: light and warm, one soft accent per group */
+@media screen {
+  body #menu {
+    background: linear-gradient(160deg, #fffdf8 0, #fbf5e6 55%, #f4ecd8 100%);
+    color: #33302a;
+  }
+  body #menu > .inner > h2 {
+    color: #33302a;
+  }
+  body #menu .lang_globe {
+    border-color: #ddd3bb;
+    background: #fff;
+    color: #55503f;
+  }
+  body #menu .lang_globe:hover {
+    background: #f6eccb;
+  }
+  body #menu > .inner > .page_lang_selector a {
+    background: #fff;
+    box-shadow: 0 1px 5px rgba(90, 70, 20, 0.14);
+    color: #55503f !important;
+  }
+  body #menu > .inner > .page_lang_selector a:hover,
+  body #menu > .inner > .page_lang_selector .selected {
+    background: #e6c65f;
+    color: #33302a !important;
+  }
+  /* each group: --accent for its title and line, --soft for hover */
+  body #menu > .inner > ul.links.root > li:has(> ul) {
+    --accent: #2f8f78;
+    --soft: #dff1ea;
+    background: #fff;
+    border: 0;
+    border-top: 6px solid var(--accent);
+    box-shadow: 0 10px 30px rgba(90, 70, 20, 0.12);
+  }
+  body #menu > .inner > ul.links.root > li:has(> ul):nth-of-type(4) {
+    --accent: #c79a1e;
+    --soft: #faefc8;
+  }
+  body #menu > .inner > ul.links.root > li:has(> ul):nth-of-type(5) {
+    --accent: #cf6f4c;
+    --soft: #fbe5db;
+  }
+  body #menu li .unactive {
+    border-bottom-color: var(--soft);
+    color: var(--accent);
+  }
+  body #menu ul.links li a {
+    color: #33302a !important;
+  }
+  body #menu ul.links_inside li a::after {
+    color: var(--accent);
+    opacity: 1;
+  }
+  body #menu ul.links li a:hover,
+  body #menu ul.links li a:focus-visible {
+    background: var(--soft, #f6eccb);
+    color: #111 !important;
+  }
+  body #menu > .inner > ul.links.root > li:not(:has(> ul)) > a {
+    background: #fff;
+    border-color: #e6c65f;
+    box-shadow: 0 4px 14px rgba(90, 70, 20, 0.12);
+  }
+  body #menu > .inner > ul.links.root > li:not(:has(> ul)) > a:hover {
+    background: #e6c65f;
+  }
+}
+
+/* menu colours: only the ones of the site (green #005f54 and gold #e6c65f) on the light background */
+@media screen {
+  body #menu > .inner > ul.links.root > li:has(> ul):nth-of-type(n) {
+    --accent: #005f54;
+    --soft: #f6eccb;
+    border-top-color: #005f54;
+  }
+  body #menu li .unactive {
+    border-bottom-color: #e6c65f;
+  }
+  body #menu ul.links_inside li a::after {
+    color: #b8942a;
+  }
+  body #menu > .inner > ul.links.root > li:not(:has(> ul)) > a {
+    background: #005f54;
+    border-color: #005f54;
+    color: #fff !important;
+  }
+  body #menu > .inner > ul.links.root > li:not(:has(> ul)) > a:hover {
+    background: #e6c65f;
+    border-color: #e6c65f;
+    color: #003b34 !important;
+  }
+}

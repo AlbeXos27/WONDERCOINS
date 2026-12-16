@@ -10,3 +10,168 @@
 .arbol_completo{
   margin-top: 10px;
 }
+/* ===== VISUAL REFRESH (only looks, the script is not touched). Delete from here to go back ===== */
+@media screen {
+
+  /* title, as in the other sections */
+  #main .inner > h1 {
+    margin-bottom: 0.25em;
+    color: #111;
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  #main .inner > .golden-separator {
+    height: 3px;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #222 0, #222 7em, #8a8a8a 7em, rgba(138, 138, 138, 0.15) 100%);
+  }
+  #rows_container .arbol_completo {
+    margin: 1.5em 0 3em;
+  }
+
+  /* one row per place: [arrow] name. Sub places go below, in their own lines */
+  #rows_container .container_hallazgos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.6em;
+    box-sizing: border-box;
+    padding: 0 !important; /* indent is written inline by the script */
+    color: #222;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  #rows_container .container_hallazgos > a {
+    min-width: 0;
+    padding: 0.55em 0;
+    border: 0;
+    color: #2d8525;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  #rows_container .container_hallazgos > a:hover {
+    color: #000;
+    background: #e6c65f;
+    box-shadow: 0 0 0 4px #e6c65f;
+    border-radius: 3px;
+  }
+  /* places without a page are plain text: give the row the same height */
+  #rows_container .container_hallazgos::after {
+    content: "";
+    height: 2.6em;
+    margin-left: -0.6em; /* cancels the gap: a long name must not push it to a new line */
+  }
+
+  /* open / close button, at the left. !important: the script writes its own offsets */
+  #rows_container .button_display {
+    flex: 0 0 auto;
+    order: -1;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 7px;
+    border: 1px solid #e0ddd3;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transform: none !important;
+    transition: background-color 0.2s;
+  }
+  #rows_container .button_display[style*="rotate(90deg)"] {
+    transform: rotate(90deg) !important;
+    background-color: #e6c65f;
+    border-color: #e6c65f;
+  }
+  #rows_container .button_display:hover {
+    background-color: #e6c65f;
+  }
+  /* places without sub places: a dot where the button would be */
+  #rows_container .container_hallazgos:not(:has(> .button_display))::before {
+    content: "";
+    order: -1;
+    width: 8px;
+    height: 8px;
+    margin: 0 10px;
+    border-radius: 50%;
+    background: #c9c4b4;
+  }
+
+  /* first level: cards */
+  #rows_container .arbol_completo > .container_hallazgos {
+    margin-bottom: 0.6em;
+    padding: 0.25em 1em !important;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  /* lower levels: indented and joined by a line. The arrow of each one is on the line of its name */
+  #rows_container .container_hallazgos > .container_hallazgos {
+    order: 1;
+    flex: 0 0 auto;
+    width: calc(100% - 14px);
+    margin-left: 14px;
+    padding-left: 20px !important;
+    border-left: 2px solid #cfe3c9;
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+  #rows_container .container_hallazgos .container_hallazgos .container_hallazgos {
+    border-left-color: #e8d9a8;
+    font-size: 0.98rem;
+  }
+}
+@media screen and (max-width: 842px) {
+  #rows_container .arbol_completo > .container_hallazgos {
+    padding: 0.2em 0.5em !important;
+    font-size: 1.1rem;
+  }
+  #rows_container .container_hallazgos > .container_hallazgos {
+    width: calc(100% - 6px);
+    margin-left: 6px;
+    padding-left: 10px !important;
+  }
+}
+
+/* chevron drawn on the button itself: the arrow image is moved out of sight */
+@media screen {
+  #rows_container .button_display {
+    padding: 0;
+    object-fit: none;
+    object-position: -999px -999px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 14px 14px;
+  }
+}
+
+/* bigger text */
+@media screen {
+  #rows_container .arbol_completo > .container_hallazgos {
+    font-size: 1.6rem;
+  }
+  #rows_container .container_hallazgos > .container_hallazgos {
+    font-size: 1.35rem;
+  }
+  #rows_container .container_hallazgos .container_hallazgos .container_hallazgos {
+    font-size: 1.25rem;
+  }
+}
+@media screen and (max-width: 842px) {
+  #rows_container .arbol_completo > .container_hallazgos {
+    font-size: 1.35rem;
+  }
+  #rows_container .container_hallazgos > .container_hallazgos {
+    font-size: 1.2rem;
+  }
+  #rows_container .container_hallazgos .container_hallazgos .container_hallazgos {
+    font-size: 1.1rem;
+  }
+}

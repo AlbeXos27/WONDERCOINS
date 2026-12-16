@@ -22,6 +22,7 @@
 		page::$css_ar_url[] = __WEB_TEMPLATE_WEB__ . '/page/css/page.css';
 		page::$css_ar_url[] = __WEB_TEMPLATE_WEB__ . '/page/css/header.css';
 		page::$css_ar_url[] = __WEB_TEMPLATE_WEB__ . '/page/css/footer.css';
+		page::$css_ar_url[] = __WEB_TEMPLATE_WEB__ . '/suggestions/css/suggestions_popup.css';
 		#page::$css_ar_url[] = __WEB_TEMPLATE_WEB__ . '/menu/css/menu.css';
 
 
@@ -52,6 +53,8 @@
 		page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/page/js/biblio_row_fields'.JS_SUFFIX.'.js';
 		page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/page/js/paginator'.JS_SUFFIX.'.js';
 		page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/page/js/app-min.js';
+		// suggestions popup. Replaces page.create_suggestions_button, keep after page_render
+		page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/suggestions/js/suggestions_popup.js';
 
 
 	# footer_html

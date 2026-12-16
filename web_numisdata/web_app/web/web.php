@@ -173,6 +173,17 @@
 
 
 
+// suggestions. Local template, used while the database has no template_map for it
+	if ($area_name==='suggestions' && ($template_found===false || empty($template_map))) {
+		$template_found		= true;
+		$term_id			= null;
+		$page->menu_parent	= null;
+		$mode				= 'detail';
+		$template_map		= (object)['template'=>'suggestions', 'detail'=>[]];
+	}
+
+
+
 // error. Not valid template found case
 	if ($template_found===false) {
 		# Error. Term with this web_path not found in DDBB

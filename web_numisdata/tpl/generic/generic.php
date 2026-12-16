@@ -8,6 +8,7 @@
 	// js
 		// page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/assets/lib/jquery-ui/jquery-ui.min.js';
 		// page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/catalogo/js/catalogo'.JS_SUFFIX.'.js';
+		page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/generic/js/collab_carousel.js'; // logos of /fellows as a carousel
 
 	// area name
 		$area_name	= $_GET['area_name'];

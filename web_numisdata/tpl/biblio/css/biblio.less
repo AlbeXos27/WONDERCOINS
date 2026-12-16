@@ -463,3 +463,267 @@
   			max-width: 100% !important;
   		}
 	}
+
+/* ===== VISUAL REFRESH (only looks: colors, borders, spacing). Delete from here to the end to go back ===== */
+@media screen {
+
+  /* title */
+  #main .inner > h1 {
+    margin-bottom: 0.25em;
+    color: #111;
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  #main .inner > .golden-separator {
+    height: 3px;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #222 0, #222 7em, #8a8a8a 7em, rgba(138, 138, 138, 0.15) 100%);
+  }
+
+  /* search form card */
+  #main #search_form {
+    margin-top: 1em;
+    padding: 1.25em 1.25em 1em;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  #search_form input[type="text"],
+  #search_form input[type="number"] {
+    border: 1px solid #dde3e2;
+    border-radius: 8px;
+    padding-left: 0.8em;
+    padding-right: 0.8em;
+    background-color: #f8faf9;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  #search_form input[type="text"]:hover,
+  #search_form input[type="number"]:hover {
+    border-color: #b7cbc7;
+  }
+  #search_form input[type="text"]:focus,
+  #search_form input[type="number"]:focus {
+    border-color: #005f54;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 95, 84, 0.16);
+  }
+  #search_form input[type="text"]:not(:placeholder-shown) {
+    border-bottom: 2px solid #be875a;
+  }
+
+  /* space between fields */
+  #search_form .form-row.fields .form-group {
+    margin-bottom: 0.6em;
+  }
+
+  /* buttons */
+  #search_form input[type="submit"],
+  #search_form input[type="button"].button_reset {
+    border-radius: 8px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  #search_form input[type="submit"] {
+    background-color: #005f54;
+    box-shadow: none;
+  }
+  #search_form input[type="submit"]:hover {
+    background-color: #00473f;
+  }
+  #search_form input[type="button"].button_reset {
+    color: #005f54 !important;
+    box-shadow: inset 0 0 0 2px #005f54;
+  }
+  #search_form input[type="button"].button_reset:hover {
+    background-color: rgba(0, 95, 84, 0.08);
+  }
+
+  /* dropdown list of the filters */
+  body ul.ui-autocomplete.ui-widget.ui-widget-content {
+    margin-top: 4px;
+    padding: 0.35em;
+    font-family: "Source Sans Pro", Helvetica, sans-serif;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #dde3e2, 0 10px 28px rgba(0, 0, 0, 0.16);
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper {
+    font-family: inherit;
+    padding: 0.45em 0.8em;
+    border-radius: 6px;
+    color: #444;
+  }
+  body ul.ui-autocomplete .ui-menu-item-wrapper:hover,
+  body ul.ui-autocomplete .ui-menu-item-wrapper.ui-state-active {
+    background: #e6c65f;
+    color: #000;
+    font-weight: 700;
+  }
+
+  /* one card per reference */
+  #biblio_rows_list .biblio_row_wrapper {
+    margin: 0 0 0.8em;
+    padding: 1em 1.3em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    color: #333;
+    overflow-wrap: anywhere;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  #biblio_rows_list .biblio_row_wrapper:hover {
+    border-color: #e6c65f;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+  }
+  #biblio_rows_list .biblio_row_wrapper div {
+    font-family: "Source Sans Pro", Helvetica, sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  #biblio_rows_list .biblio_row_wrapper .author,
+  #biblio_rows_list .biblio_row_wrapper .author div {
+    color: #8a6a22;
+    font-weight: 700;
+  }
+  #biblio_rows_list .biblio_row_wrapper .row_title .title {
+    color: #111;
+    font-size: 1.15em;
+    font-weight: 700;
+  }
+  #biblio_rows_list .biblio_row_wrapper .grey {
+    color: #666;
+  }
+  #biblio_rows_list .biblio_row_wrapper a.url_data {
+    border: 0;
+    color: #005f54;
+    font-weight: 600;
+  }
+  #biblio_rows_list .biblio_row_wrapper a.url_data:hover {
+    text-decoration: underline;
+  }
+  /* descriptors as tags */
+  #biblio_rows_list .biblio_row_wrapper .descriptors {
+    margin-top: 0.4em;
+  }
+  #biblio_rows_list .biblio_row_wrapper a.descriptors_link {
+    margin: 0.25em 0.35em 0 0;
+    padding: 0.1em 0.8em;
+    border: 0;
+    border-radius: 999px;
+    background: #f4f1e8;
+    color: #6f551b !important;
+    font-size: 0.85em;
+  }
+  #biblio_rows_list .biblio_row_wrapper .field_submit input {
+    border-radius: 8px;
+  }
+}
+
+/* ===== Mobile (only looks) ===== */
+@media screen and (max-width: 842px) {
+  #main .inner > h1 {
+    font-size: 1.7em;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  /* search form: one field per line. 16px avoids the zoom of iPhone on focus */
+  #main #search_form {
+    padding: 1em 0.85em 0.85em;
+  }
+  #search_form .form-row.fields {
+    display: flex;
+    flex-direction: column;
+  }
+  #search_form .form-row.fields .form-group {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #search_form input[type="text"],
+  #search_form input[type="number"] {
+    width: 100%;
+    font-size: 16px;
+  }
+  #search_form .range_slider input.range_slider_value {
+    width: 4.6em;
+  }
+  #search_form .form-group.button_submit {
+    display: flex;
+    gap: 0.6em;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #search_form .form-group.button_submit input {
+    letter-spacing: 0.12em;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    opacity: 1;
+  }
+
+  #main #search_form .form-group.field_submit {
+    padding: 0;
+  }
+  #main #search_form .form-group.field_submit input {
+    width: 100%;
+  }
+  #biblio_rows_list .biblio_row_wrapper {
+    padding: 0.85em 0.9em;
+  }
+}
+
+/* ===== "Operador global" inside the form card (only looks) ===== */
+@media screen {
+  /* the operator is floated: keep it inside the white card */
+  #main #search_form {
+    display: flow-root;
+  }
+}
+@media screen and (max-width: 842px) {
+  #search_form .form-group.field_operators {
+    float: none;
+    clear: both;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0.85em 0 0;
+    padding: 0.75em 0 0;
+    border-top: 1px solid #eeebe3;
+  }
+  #search_form .field_operators span.operators {
+    margin: 0 auto 0 0;
+    padding: 0;
+    font-weight: 600;
+    color: #444;
+  }
+  /* hidden native radio: out of the flow so it does not move the labels */
+  #search_form .field_operators input[type="radio"] {
+    position: absolute;
+  }
+  #search_form .field_operators label {
+    margin: 0 0 0 0.5em;
+    padding-right: 0.25em;
+    line-height: 1.8em;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  #search_form .field_operators span.operators {
+    white-space: nowrap;
+    font-size: 0.85em;
+  }
+}
+
+/* no empty space under the button inside the card */
+@media screen {
+  #main #search_form .form-row.fields {
+    margin-bottom: 0;
+  }
+}

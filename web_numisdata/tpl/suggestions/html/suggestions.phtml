@@ -1,0 +1,107 @@
+<?php
+# REQUIRED FILES
+	$base_path = dirname(dirname(__FILE__));
+	$cwd 	   = basename($base_path); # Current dir name
+
+	// Current controller add
+	require($base_path .'/'. $cwd .'.php');
+?>
+
+<!-- Wrapper -->
+	<?php $suggestions_popup = isset($_GET['popup']); // loaded inside the popup of other sections ?>
+	<div id="wrapper"<?php if ($suggestions_popup) echo ' class="suggestions_in_popup"' ?>>
+
+		<!-- header -->
+		<?php if (!$suggestions_popup) include dirname(dirname(dirname(__FILE__))) . '/page/html/header.phtml'; ?>
+
+		<!-- Main -->
+			<div id="main">
+				<div class="inner">
+
+					<section id="suggestions">
+
+						<div class="suggestions_head">
+							<span class="suggestions_icon fa fa-comments-o" aria-hidden="true"></span>
+							<h1><?php echo tstring('suggestions_title') ?></h1>
+							<p><?php echo tstring('suggestions_intro') ?></p>
+						</div>
+
+						<form id="suggestions_form">
+
+							<div class="suggestions_row">
+								<div class="suggestions_field">
+									<label for="suggestion_name"><?php echo tstring('suggestions_name') ?></label>
+									<input type="text" id="suggestion_name" name="name" maxlength="100" autocomplete="name" required>
+								</div>
+
+								<div class="suggestions_field">
+									<label for="suggestion_email"><?php echo tstring('suggestions_email') ?></label>
+									<input type="email" id="suggestion_email" name="email" maxlength="150" autocomplete="email" required>
+								</div>
+							</div>
+
+							<div class="suggestions_row">
+								<div class="suggestions_field">
+									<label for="suggestion_type"><?php echo tstring('suggestions_type') ?></label>
+									<select id="suggestion_type" name="type">
+										<option value="Sugerencia"><?php echo tstring('suggestions_type_idea') ?></option>
+										<option value="Error"><?php echo tstring('suggestions_type_error') ?></option>
+										<option value="Otro"><?php echo tstring('suggestions_type_other') ?></option>
+									</select>
+								</div>
+
+								<div class="suggestions_field">
+									<label for="suggestion_element"><?php echo tstring('suggestions_element') ?></label>
+									<select id="suggestion_element" name="element" required>
+										<option value=""><?php echo tstring('suggestions_element_choose') ?></option>
+										<?php foreach ($suggestions_elements as $element) { ?>
+											<option value="<?php echo htmlspecialchars($element->web_path) ?>"><?php echo htmlspecialchars($element->term) ?></option>
+										<?php } ?>
+										<option value="general"><?php echo tstring('suggestions_element_general') ?></option>
+									</select>
+								</div>
+							</div>
+
+							<div id="suggestion_item_box" hidden>
+								<label for="suggestion_item"><?php echo tstring('suggestions_item') ?></label>
+								<input type="search" id="suggestion_item" autocomplete="off"
+									placeholder="<?php echo htmlspecialchars(tstring('suggestions_item_search')) ?>"
+									data-loading="<?php echo htmlspecialchars(tstring('suggestions_item_loading')) ?>"
+									data-empty="<?php echo htmlspecialchars(tstring('suggestions_item_empty')) ?>"
+									data-error="<?php echo htmlspecialchars(tstring('suggestions_item_error')) ?>">
+								<ul id="suggestion_item_list" hidden></ul>
+							</div>
+
+							<ul id="suggestion_item_selected" hidden
+								data-remove="<?php echo htmlspecialchars(tstring('suggestions_item_remove')) ?>"></ul>
+
+							<label for="suggestion_message"><?php echo tstring('suggestions_message') ?></label>
+							<textarea id="suggestion_message" name="message" rows="8" maxlength="5000" required></textarea>
+
+							<button type="submit"><?php echo tstring('suggestions_send') ?></button>
+
+							<p id="suggestions_status" role="status"
+								data-sending="<?php echo htmlspecialchars(tstring('suggestions_sending')) ?>"
+								data-ok="<?php echo htmlspecialchars(tstring('suggestions_ok')) ?>"
+								data-error="<?php echo htmlspecialchars(tstring('suggestions_fail')) ?>"></p>
+						</form>
+
+					</section>
+
+				</div>
+			</div>
+
+		<!-- Footer -->
+			<?php if (!$suggestions_popup) include dirname(dirname(dirname(__FILE__))) . '/page/html/footer.phtml'; ?>
+
+	</div>
+
+<?php echo $this->get_header_links('js', ['js_async' => 'defer']) ?>
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+		suggestions.set_up({
+			form	: document.getElementById('suggestions_form'),
+			status	: document.getElementById('suggestions_status')
+		})
+	})
+</script>

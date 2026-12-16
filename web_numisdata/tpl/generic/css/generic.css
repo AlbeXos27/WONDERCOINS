@@ -269,3 +269,475 @@ header{
 
 
 /*# sourceMappingURL=generic.css.map */
+
+/* ===== Collaborators page, VISUAL REFRESH (only looks). .collab is only set on /fellows. Delete from here to go back ===== */
+@media screen {
+  #oculto2.collab {
+    gap: 2.6em;
+    max-width: 72em;
+    margin: 0 auto;
+    padding: 1em 0.5em 3em;
+    background: none;
+  }
+  #oculto2.collab table {
+    display: block;
+    width: 100%;
+    margin: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  /* country name with a line under it */
+  #oculto2.collab caption {
+    display: block;
+    width: 100%;
+    margin: 0 0 1.1em;
+    padding: 0 0 0.6em;
+    color: #111;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+    background: linear-gradient(#e6c65f, #e6c65f) bottom center / 5em 4px no-repeat;
+  }
+  /* logos in equal cards, centered, as many per row as fit */
+  #oculto2.collab tbody {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2em;
+  }
+  #oculto2.collab tr {
+    display: contents;
+  }
+  #oculto2.collab td {
+    display: flex;
+    flex: 0 1 calc((100% - 2.4em) / 3);
+    box-sizing: border-box;
+    width: auto;
+    height: 11em;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 16px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.07);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  #oculto2.collab td:hover {
+    transform: translateY(-5px);
+    border-color: #e6c65f;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+  }
+  #oculto2.collab td a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 1.3em 1.2em;
+    border: 0;
+  }
+  #oculto2.collab td img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    object-fit: contain;
+    transform: none;
+  }
+}
+@media screen and (max-width: 736px) {
+  #oculto2.collab {
+    gap: 1.8em;
+  }
+  #oculto2.collab caption {
+    font-size: 1.4rem;
+  }
+  #oculto2.collab tbody {
+    gap: 0.7em;
+  }
+  #oculto2.collab td {
+    flex: 0 1 calc(50% - 0.4em);
+    height: 7.5em;
+  }
+  #oculto2.collab td a {
+    padding: 0.7em;
+  }
+}
+
+/* carousel of logos (js/collab_carousel.js adds .collab_carousel and the arrows) */
+@media screen {
+  #oculto2.collab .collab_carousel {
+    position: relative;
+    width: 100%;
+    padding: 0 3.4em;
+    box-sizing: border-box;
+  }
+  #oculto2.collab .collab_carousel tbody {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    overflow-x: auto;
+    padding: 0.5em 0.2em 1.8em;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  #oculto2.collab .collab_carousel tbody::-webkit-scrollbar {
+    display: none;
+  }
+  #oculto2.collab .collab_carousel td {
+    flex: 0 0 calc((100% - 2.4em) / 3);
+    scroll-snap-align: start;
+  }
+  #oculto2.collab .collab_arrow {
+    position: absolute;
+    bottom: 5.4em;
+    width: 44px;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #e0ddd3;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center no-repeat;
+    background-size: 18px 18px;
+    cursor: pointer;
+  }
+  #oculto2.collab .collab_arrow:hover {
+    background-color: #e6c65f;
+    border-color: #e6c65f;
+  }
+  #oculto2.collab .collab_arrow[hidden] {
+    display: none;
+  }
+  #oculto2.collab .collab_arrow.prev {
+    left: 0;
+    transform: scaleX(-1);
+  }
+  #oculto2.collab .collab_arrow.next {
+    right: 0;
+  }
+}
+@media screen and (max-width: 736px) {
+  #oculto2.collab .collab_carousel {
+    padding: 0 1.6em;
+  }
+  #oculto2.collab .collab_carousel tbody {
+    gap: 0.7em;
+  }
+  #oculto2.collab .collab_carousel td {
+    flex: 0 0 calc(50% - 0.35em);
+  }
+  #oculto2.collab .collab_arrow {
+    bottom: 3.8em;
+    width: 34px;
+    height: 34px;
+    background-size: 16px 16px;
+  }
+}
+
+/* one logo at a time */
+@media screen {
+  #oculto2.collab .collab_carousel {
+    max-width: 34em;
+    margin: 0 auto;
+  }
+  #oculto2.collab .collab_carousel td {
+    flex: 0 0 100%;
+    height: 15em;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  #oculto2.collab .collab_carousel tbody {
+    justify-content: flex-start;
+  }
+  #oculto2.collab .collab_arrow {
+    bottom: 7.4em;
+  }
+}
+@media screen and (max-width: 736px) {
+  #oculto2.collab .collab_carousel td {
+    flex: 0 0 100%;
+    height: 11em;
+  }
+  #oculto2.collab .collab_arrow {
+    bottom: 5.4em;
+  }
+}
+
+/* bigger and with more presence: each country is a wide showcase with a large card */
+@media screen {
+  #oculto2.collab {
+    gap: 4em;
+    max-width: 80em;
+  }
+  #oculto2.collab caption {
+    margin-bottom: 1.2em;
+    padding-bottom: 0.7em;
+    font-size: 3rem;
+    background-size: 7em 5px;
+  }
+  #oculto2.collab .collab_carousel {
+    max-width: 62em;
+    padding: 0 5em;
+  }
+  #oculto2.collab .collab_carousel tbody {
+    padding: 0.8em 0.6em 3em;
+  }
+  #oculto2.collab .collab_carousel td {
+    height: 26em;
+    border-radius: 28px;
+    border: 1px solid #ecd58f;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.10);
+  }
+  #oculto2.collab .collab_carousel td:hover {
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.18);
+  }
+  #oculto2.collab .collab_carousel td a {
+    padding: 3em 3.5em;
+  }
+  #oculto2.collab .collab_arrow {
+    bottom: calc(1.5em + 13em - 32px);
+    width: 64px;
+    height: 64px;
+    border: 0;
+    background-color: #005f54;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 6l6 6-6 6%27/%3E%3C/svg%3E");
+    background-size: 30px 30px;
+    box-shadow: 0 8px 20px rgba(0, 95, 84, 0.35);
+  }
+  #oculto2.collab .collab_arrow:hover {
+    background-color: #c9a227;
+  }
+}
+@media screen and (max-width: 736px) {
+  #oculto2.collab {
+    gap: 2.4em;
+  }
+  #oculto2.collab caption {
+    font-size: 1.8rem;
+    background-size: 5em 4px;
+  }
+  #oculto2.collab .collab_carousel {
+    padding: 0 0.8em;
+  }
+  #oculto2.collab .collab_carousel td {
+    height: 17em;
+    border-radius: 20px;
+  }
+  #oculto2.collab .collab_carousel td a {
+    padding: 1.4em 2em;
+  }
+  #oculto2.collab .collab_arrow {
+    width: 44px;
+    height: 44px;
+    bottom: 7em;
+    background-size: 22px 22px;
+  }
+}
+
+/* ===== Financing (.finan) and team (.equipo) pages, VISUAL REFRESH (only looks). Delete from here to go back ===== */
+@media screen {
+  #main .inner > div > .finan,
+  #main .inner > div.finan,
+  #main .inner > div.equipo,
+  #main .inner .equipo,
+  #main .inner .finan {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 80em;
+    margin: 0 auto;
+    padding: 1em 0.5em 3em;
+  }
+  #main .finan table,
+  #main .equipo table {
+    display: block;
+    width: 100%;
+    margin: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  #main .finan thead,
+  #main .finan tbody {
+    display: block;
+    border: 0;
+  }
+  #main .finan tr,
+  #main .finan th,
+  #main .finan td,
+  #main .equipo tr,
+  #main .equipo th,
+  #main .equipo td {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  /* page titles */
+  #main .finan th,
+  #main .equipo .titulo {
+    display: block;
+    width: 100%;
+    margin: 0 0 1.2em;
+    padding: 0 0 0.7em;
+    color: #111;
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    text-align: center;
+    background: linear-gradient(#e6c65f, #e6c65f) bottom center / 7em 5px no-repeat;
+  }
+
+  /* financing: one numbered card per project */
+  #main .finan tbody {
+    counter-reset: project;
+  }
+  #main .finan tbody tr {
+    counter-increment: project;
+    display: flex;
+    align-items: center;
+    gap: 1.4em;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 1em;
+    padding: 1.4em 1.6em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  #main .finan tbody tr:hover {
+    transform: translateY(-3px);
+    border-color: #e6c65f;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+  }
+  #main .finan tbody tr::before {
+    content: counter(project);
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 50%;
+    background: #f6eccb;
+    color: #7a5c12;
+    font-weight: 700;
+  }
+  #main .finan tbody td {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    color: #222;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  /* team: cards in a grid, the first one (IP) across the whole width */
+  #main .equipo table {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr));
+    gap: 1.3em;
+  }
+  #main .equipo tr {
+    display: block;
+    box-sizing: border-box;
+    width: auto;
+    padding: 1.8em 1.6em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-top: 5px solid #e6c65f;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    color: #444;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  #main .equipo tr:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.13);
+  }
+  #main .equipo tr:first-child {
+    grid-column: 1 / -1;
+    border-color: #e6c65f;
+    background: #fdf9ec;
+    font-size: 1.2rem;
+  }
+  /* empty last line of the file */
+  #main .equipo tr:not(:has(td)) {
+    display: none;
+  }
+  #main .equipo th {
+    display: block;
+    width: 100%;
+  }
+  #main .equipo h2 {
+    display: block;
+    margin: 0 0 0.6em;
+    color: #111;
+    font-size: 1.35em;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  /* the description arrives cut at every comma: join it again */
+  #main .equipo td {
+    display: inline;
+    width: auto;
+  }
+  #main .equipo td + td::before {
+    content: ",";
+  }
+}
+@media screen and (max-width: 736px) {
+  #main .finan th,
+  #main .equipo .titulo {
+    font-size: 1.8rem;
+  }
+  #main .finan tbody tr {
+    flex-direction: column;
+    gap: 0.8em;
+    padding: 1.2em 1em;
+  }
+  #main .finan tbody td {
+    font-size: 1.05rem;
+    text-align: center;
+  }
+}
+
+@media screen {
+  /* the rows may come wrapped in a tbody or not */
+  #main .equipo tbody {
+    display: contents;
+  }
+  /* readable text: the general font is very thin */
+  #main .equipo h2 {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  #main .equipo tr,
+  #main .equipo td,
+  #main .finan tbody td {
+    color: #333;
+    font-weight: 400;
+  }
+}
+
+/* cards of the same line with the same height */
+@media screen {
+  #main .equipo table {
+    align-items: stretch;
+  }
+}

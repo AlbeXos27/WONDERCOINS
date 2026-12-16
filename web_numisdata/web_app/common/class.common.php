@@ -593,6 +593,8 @@ function encodeURIComponent($str) {
 * ARRAY_FIND
 * Equivalent of javascript find
 */
+// PHP 8.4+ already includes array_find
+if (!function_exists('array_find')) {
 function array_find($xs, $f) {
 
 	if (is_array($xs)) {	
@@ -604,5 +606,6 @@ function array_find($xs, $f) {
 
 	return null;
 }//end find
+}
 
 

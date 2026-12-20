@@ -622,3 +622,636 @@
   		}
 	}
 
+
+/* ===== VISUAL REFRESH (only looks, the script is not touched). Delete from here to the end to go back ===== */
+@media screen {
+
+  /* title */
+  #main .inner > h1 {
+    margin-bottom: 0.25em;
+    color: #111;
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: left;
+  }
+  #main .inner > .golden-separator {
+    width: 100%;
+    height: 3px;
+    margin: 0.6rem 0 0;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #222 0, #222 7em, #8a8a8a 7em, rgba(138, 138, 138, 0.15) 100%);
+  }
+  #main section.result {
+    margin-top: 1.6rem;
+  }
+
+  /* name, place and authors: header card */
+  #main .result #row_detail .line-tittle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5em;
+    box-sizing: border-box;
+    margin-bottom: 1.2em;
+    padding: 1.6em 1.8em 1.3em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-top: 5px solid #005f54;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  }
+  #main .result #row_detail .line-tittle {
+    width: 100%;
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid #f0ede4;
+    color: #111;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  #main .result #row_detail .line-tittle-wrap .info_value {
+    display: block;
+    margin: 0;
+    color: #111;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  #main .result #row_detail .info_place::before {
+    content: "Ubicación: ";
+    display: inline-block;
+    margin-right: 0.5em;
+    padding: 0.05em 0.7em;
+    background: #f6eccb;
+    border-radius: 999px;
+    color: #7a5c12;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  #main .result #row_detail .line-tittle-wrap .authorship {
+    margin: 0;
+    color: #777;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* text blocks: white cards */
+  #main .result #row_detail .info_text_block {
+    box-sizing: border-box;
+    margin-bottom: 1em;
+    padding: 1.3em 2em 1.3em 2.2em !important;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-left: 6px solid #e6c65f;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    color: #222;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+  #main .result #row_detail .info_public::before {
+    content: "Información pública";
+    display: block;
+    margin-bottom: 0.6em;
+    color: #111;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  /* bibliography */
+  #main .result #row_detail .info_line.separator {
+    margin: 1.6em 0 0.8em;
+    border-bottom: 0;
+  }
+  #main .result #row_detail .info_line.separator .big_label {
+    margin: 0;
+    padding: 0.5em 1.4em;
+    border-radius: 999px;
+    background: #005f54;
+    color: #e6c65f;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+  #main .result #row_detail .info_text_block .bibliographic_reference {
+    margin: 0 0 0.7em;
+    padding: 0.6em 0 0.6em 1em;
+    border-left: 3px solid #005f54;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  /* map */
+  #main .result #map_container {
+    height: 55vh;
+    min-height: 22em;
+    margin: 1.4em 0 2.4em;
+    border: 1px solid #e8e6df;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* types: groups and cards */
+  #main .result #types .info_line.separator {
+    margin: 0 0 1.2em;
+    border-bottom: 0;
+  }
+  #main .result #types .item_wrapper {
+    padding-left: 0;
+  }
+  #main .result #types .item_wrapper .term_line {
+    margin: 1.4em 0 0.7em;
+    padding: 0 0 0.45em;
+    border-bottom: 2px solid #e6c65f;
+    color: #111;
+    font-size: 1.4rem;
+  }
+  #main .result #types .item_wrapper > .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2em;
+    padding-left: 0;
+    align-items: start;
+  }
+  #main .result #types .item_wrapper > .container > .item_wrapper:not(.unit) {
+    grid-column: 1 / -1;
+  }
+  #main .result #types .item_wrapper > .container .container {
+    padding-left: 0;
+  }
+  #main .result #types .item_wrapper.unit {
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+  #main .result #types .item_wrapper.unit .type_wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 1.1em 1.2em 1.2em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 18px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #main .result #types .item_wrapper.unit .type_wrap:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  }
+  #main .result #types .item_wrapper .type_wrap .type_number {
+    padding-bottom: 0.5em;
+    border-bottom: 1px solid #f0ede4;
+    font-size: 1.1rem;
+    white-space: normal;
+  }
+  #main .result #types .item_wrapper .type_wrap .type_number a {
+    color: #2d8525;
+    font-weight: 700;
+  }
+  #main .result #types .item_wrapper .type_wrap .types_img {
+    display: flex;
+    justify-content: center;
+    gap: 0.7em;
+    margin: 0;
+  }
+  #main .result #types .item_wrapper .type_wrap .types_img .image_link {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 150px;
+  }
+  /* all the images the same size, whatever the diameter of the coin */
+  #main .result #types .item_wrapper .type_wrap .types_img img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    padding: 0.4em;
+    box-sizing: border-box;
+    object-fit: contain;
+    background: radial-gradient(circle at 50% 40%, #fffdf8, #f4efe2);
+    border-radius: 12px;
+  }
+  #main .result #types .item_wrapper .type_wrap .info_wrap .type_info {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  #main .result #row_detail .line-tittle-wrap {
+    padding: 1.2em 1.1em 1em;
+  }
+  #main .result #row_detail .line-tittle {
+    font-size: 1.8rem;
+  }
+  #main .result #row_detail .info_text_block {
+    padding: 1em 1.1em 1em 1.3em !important;
+    font-size: 1.1rem;
+  }
+  #main .result #map_container {
+    height: 50vh;
+    min-height: 18em;
+    border-radius: 14px;
+  }
+  #main .result #types .item_wrapper > .container {
+    grid-template-columns: 100%;
+  }
+}
+
+@media screen {
+  #main .inner .result #row_detail .line-tittle {
+    margin: 0;
+    padding-top: 0;
+  }
+  #main .result #row_detail .line-tittle-wrap .authorship {
+    color: #666;
+    font-weight: 400;
+  }
+  #main .result #row_detail .info_text_block .bibliographic_reference {
+    border-left: 0;
+    padding-left: 0;
+  }
+  #main .result #map_container {
+    height: 45vh;
+  }
+}
+
+@media screen {
+  #main .result #types .info_line.separator .big_label {
+    margin: 0;
+    padding: 0.5em 1.4em;
+    border-radius: 999px;
+    background: #005f54;
+    color: #e6c65f;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* floating NumisMaps map at the bottom right (iframe of /mapas?embed=1&mint=ID, see js/mint_map_float.js) */
+@media screen {
+  body > .map_container.mint_float_map {
+    position: fixed !important; /* leaflet writes position: relative inline */
+    top: auto !important;
+    left: auto !important;
+    right: 20px;
+    bottom: 20px;
+    z-index: 900;
+    width: 360px;
+    height: 270px;
+    margin: 0;
+    border: 3px solid #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    background: #b1c9e2;
+  }
+  body > .map_container.mint_float_map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  body > .map_container.mint_float_map .mint_float_open {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    padding: 0.25em 0.7em;
+    background: #005f54;
+    border-radius: 999px;
+    color: #e6c65f;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  body > .map_container.mint_float_map .mint_float_open:hover {
+    background: #e6c65f;
+    color: #000;
+  }
+}
+@media screen and (max-width: 700px) {
+  body > .map_container.mint_float_map {
+    right: 12px;
+    bottom: 12px;
+    width: 62vw;
+    max-width: 260px;
+    height: 170px;
+    border-radius: 14px;
+  }
+}
+
+/* the boxes fit their text: no folded blocks, no "show more" arrows, nothing cut or sticking out (only looks) */
+@media screen {
+  #main .inner .result .block-expandable,
+  #main .inner .result .contracted-block,
+  #main .inner .result .info_text_block {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    transition: none;
+  }
+  #main .inner .result .text-block-separator,
+  #main .inner .result .separator-arrow {
+    display: none !important;
+  }
+  #main .result #row_detail .info_text_block,
+  #main .result #row_detail .bibliographic_reference {
+    overflow-wrap: anywhere;
+  }
+  #main .result #row_detail .info_text_block img,
+  #main .result #row_detail .info_text_block iframe,
+  #main .result #row_detail .info_text_block table {
+    max-width: 100%;
+  }
+}
+
+/* references as a section: a title with a gold line and the references together in one card (only looks) */
+@media screen {
+  #main .result #row_detail .info_line.separator,
+  #main .result #types .info_line.separator {
+    margin: 1.6em 0 0.2em;
+    padding: 0;
+    border: 0;
+  }
+  #main .result #row_detail .info_line.separator .big_label,
+  #main .result #types .info_line.separator .big_label {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 0.5rem;
+    background: linear-gradient(90deg, #e6c65f 0, #e6c65f 5em, #ddd 5em, rgba(221, 221, 221, 0.2) 100%) bottom / 100% 3px no-repeat;
+    border-radius: 0;
+    color: #111;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+}
+
+@media screen {
+  /* mint: the references live inside one card, separated by thin lines */
+  #main .result #row_detail .info_text_block .bibliographic_reference {
+    margin: 0;
+    padding: 0.8em 0;
+    border: 0;
+    border-bottom: 1px solid #f0ede4;
+  }
+  #main .result #row_detail .info_text_block .bibliographic_reference:last-child {
+    border-bottom: 0;
+  }
+  #main .result #row_detail .info_line.separator + .info_text_block {
+    margin-top: 1em;
+    border-left: 1px solid #e8e6df;
+    border-top: 5px solid #005f54;
+  }
+}
+
+/* external links (Moneda Ibérica, Nomisma...): pills in the colours of the site (only looks) */
+@media screen {
+  #main .result #row_detail .info_links a.icon_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 1.4em 0.8em 0 0;
+    padding: 0.45em 1.1em;
+    background: #fff;
+    border: 1px solid #cfe3d0;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: #2d8525;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #main .result #row_detail .info_links a.icon_link:hover {
+    background: #005f54;
+    border-color: #005f54;
+    color: #e6c65f;
+  }
+  #main .result #row_detail .info_links a.icon_link::before {
+    margin: 0;
+  }
+}
+
+@media screen {
+  /* links box: the pills in a row under the section title */
+  #main .result #row_detail .info_links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8em;
+    margin-top: 0.4em;
+  }
+  #main .result #row_detail .info_links a.icon_link {
+    margin: 0;
+  }
+}
+
+/* floating map: really rounded corners (the map inside is cut with the same round shape) */
+@media screen {
+  body > .map_container.mint_float_map {
+    border-radius: 22px;
+    clip-path: inset(0 round 22px);
+    overflow: hidden;
+  }
+  body > .map_container.mint_float_map iframe {
+    border-radius: 19px;
+  }
+}
+@media screen and (max-width: 700px) {
+  body > .map_container.mint_float_map {
+    border-radius: 18px;
+    clip-path: inset(0 round 18px);
+  }
+  body > .map_container.mint_float_map iframe {
+    border-radius: 15px;
+  }
+}
+
+/* the NumisMaps map as a section of the sheet (title + card), see js/mint_map_float.js */
+@media screen {
+  #main .result .numismap_heading {
+    order: 9;
+    margin: 1.4em 0 0.8em;
+    padding: 0;
+    border: 0;
+  }
+  #main .result .numismap_heading .big_label {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 0.5rem;
+    background: linear-gradient(90deg, #e6c65f 0, #e6c65f 5em, #ddd 5em, rgba(221, 221, 221, 0.2) 100%) bottom / 100% 3px no-repeat;
+    border-radius: 0;
+    color: #111;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  #main .result .numismap_section {
+    order: 9;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 55vh;
+    min-height: 22em;
+    margin: 0 0 1.6em;
+    border: 1px solid #e8e6df;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    clip-path: inset(0 round 20px);
+    background: #b1c9e2;
+  }
+  #main .result .numismap_section iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  #main .result .numismap_section .numismap_open {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 0.3em 0.9em;
+    background: #005f54;
+    border-radius: 999px;
+    color: #e6c65f;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  #main .result .numismap_section .numismap_open:hover {
+    background: #e6c65f;
+    color: #000;
+  }
+}
+@media screen and (max-width: 700px) {
+  #main .result .numismap_section {
+    height: 50vh;
+    min-height: 18em;
+    border-radius: 14px;
+    clip-path: inset(0 round 14px);
+  }
+}
+
+/* coin production: period > group > types, each level with its own look (only looks) */
+@media screen {
+  #main .result #types > .item_wrapper > .term_line.ts_period,
+  #main .result #types .term_line.ts_period {
+    margin: 2.2em 0 0.9em;
+    padding: 0 0 0.45rem;
+    background: linear-gradient(90deg, #e6c65f 0, #e6c65f 5em, #ddd 5em, rgba(221, 221, 221, 0.2) 100%) bottom / 100% 3px no-repeat;
+    border: 0;
+    color: #111;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  #main .result #types .term_line.ts_numismatic_group {
+    display: inline-block;
+    margin: 1.3em 0 0.9em;
+    padding: 0.35em 1.2em;
+    background: #005f54;
+    border: 0;
+    border-radius: 999px;
+    color: #e6c65f;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: default;
+  }
+  #main .result #types .term_line.type_group {
+    margin: 1.2em 0 0.8em;
+    padding: 0.15em 0 0.15em 0.8em;
+    border: 0;
+    border-left: 6px solid #e6c65f;
+    color: #111;
+    font-size: 1.25rem;
+  }
+  /* the nested levels do not get pushed to the right */
+  #main .result #types .container,
+  #main .result #types .container.padding_left,
+  #main .result #types .item_wrapper .container {
+    padding-left: 0;
+    margin-left: 0;
+  }
+  #main .result #types .item_wrapper .term_line {
+    padding-left: 0;
+  }
+  #main .result #types .item_wrapper .term_line.ts_numismatic_group {
+    padding-left: 1.2em;
+  }
+  #main .result #types .item_wrapper .term_line.type_group {
+    padding-left: 0.8em;
+  }
+  /* the cards: a bit more air and the type number clearer */
+  #main .result #types .item_wrapper.unit .type_wrap {
+    gap: 0.9em;
+    padding: 1.2em 1.3em 1.3em;
+  }
+  #main .result #types .item_wrapper .type_wrap .type_number {
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  #main .result #types .item_wrapper .type_wrap .types_img .image_link {
+    max-width: 170px;
+  }
+  #main .result #types .item_wrapper .type_wrap .info_wrap .type_info {
+    padding-top: 0.2em;
+    color: #444;
+    font-size: 1rem;
+  }
+}
+
+@media screen {
+  /* the period is a lighter heading than the section title above it */
+  #main .result #types > .item_wrapper > .term_line.ts_period,
+  #main .result #types .term_line.ts_period {
+    margin: 1.8em 0 0.8em;
+    padding: 0 0 0.4rem;
+    background: none;
+    border-bottom: 2px solid #e8e6df;
+    color: #005f54;
+    font-size: 1.5rem;
+  }
+}
+
+@media screen {
+  /* types in rows of 2 */
+  #main .result #types .item_wrapper > .container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4em;
+  }
+  #main .result #types .item_wrapper .type_wrap .types_img .image_link {
+    max-width: 230px;
+  }
+}
+@media screen and (max-width: 700px) {
+  #main .result #types .item_wrapper > .container {
+    grid-template-columns: 100%;
+  }
+}

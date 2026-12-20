@@ -1,0 +1,21 @@
+
+/* floating map: really rounded corners (the map inside is cut with the same round shape) */
+@media screen {
+  body > .map_container. {
+    border-radius: 22px;
+    clip-path: inset(0 round 22px);
+    overflow: hidden;
+  }
+  body > .map_container. iframe {
+    border-radius: 19px;
+  }
+}
+@media screen and (max-width: 700px) {
+  body > .map_container. {
+    border-radius: 18px;
+    clip-path: inset(0 round 18px);
+  }
+  body > .map_container. iframe {
+    border-radius: 15px;
+  }
+}

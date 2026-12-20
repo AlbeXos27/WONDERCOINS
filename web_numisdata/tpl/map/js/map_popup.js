@@ -16,6 +16,48 @@
 
 		document.body.classList.add("map_fullpage", "map_search_closed") // the search form starts folded
 
+		// embed mode (?embed=1&findspot=ID): used by the small floating map of the findspot page.
+		// Only the map is shown, placed on the point of that findspot
+			const params = new URLSearchParams(window.location.search)
+			if (params.get("embed")==="1") {
+				document.body.classList.add("map_embed")
+				// the point can be a findspot (?findspot=ID), a mint (?mint=ID) or a hoard (?hoard=ID)
+				const mint_id		= parseInt(params.get("mint"))
+				const hoard_id		= parseInt(params.get("hoard"))
+				const findspot_id	= mint_id || hoard_id || parseInt(params.get("findspot"))
+				const embed_table	= mint_id ? "mints" : (hoard_id ? "hoards" : "findspots")
+				if (findspot_id && typeof data_manager!=="undefined") {
+					data_manager.request({
+						body : {
+							dedalo_get	: "records",
+							table		: embed_table,
+							ar_fields	: ["section_id","map"],
+							sql_filter	: "section_id=" + findspot_id,
+							limit		: 1,
+							count		: false,
+							offset		: 0,
+							process_result : null
+						}
+					}).then(function(response){
+						const row = response && response.result && response.result[0]
+						if (!row || !row.map) return
+						const point = JSON.parse(row.map)
+						let tries = 0
+						const timer = setInterval(function(){
+							tries++
+							const instance = window.map && window.map.map_factory_instance
+							if (instance && instance.map) {
+								clearInterval(timer)
+								instance.map.invalidateSize()
+								instance.map.setView([point.lat, point.lon], 11)
+							}else if (tries>60) {
+								clearInterval(timer)
+							}
+						}, 250)
+					}).catch(function(){})
+				}
+			}
+
 		const create_close_button = function(class_name, parent) {
 			const button = document.createElement("button")
 			button.type			= "button"

@@ -826,10 +826,10 @@ var mint = {
 				// place
 					if (row_object.place && row_object.place.length>0) {
 
-						const place = "| "+row_object.place;
+						const place = row_object.place;
 						common.create_dom_element({
 							element_type	: "div",
-							class_name		: "info_value",
+							class_name		: "info_value info_place",
 							text_content	: place,
 							parent			: lineTittleWrap
 						})
@@ -875,7 +875,7 @@ var mint = {
 
 				const public_info_block = common.create_dom_element({
 					element_type	: "div",
-					class_name		: "info_text_block",
+					class_name		: "info_text_block info_public",
 					inner_html		: public_info,
 					parent			: comments_wrap
 				})
@@ -940,6 +940,23 @@ var mint = {
 
 			// other permanent uri
 				if (row_object.uri && row_object.uri.length>0) {
+					// title of the section and the box that holds the links
+					const links_head = common.create_dom_element({
+						element_type	: "div",
+						class_name		: "info_line separator",
+						parent			: line
+					})
+					common.create_dom_element({
+						element_type	: "label",
+						class_name		: "big_label",
+						text_content	: tstring.links || "Enlaces",
+						parent			: links_head
+					})
+					const links_wrap = common.create_dom_element({
+						element_type	: "div",
+						class_name		: "info_links",
+						parent			: line
+					})
 
 					//create the graphical red line that divide blocks
 					// const lineSeparator = common.create_dom_element({
@@ -956,7 +973,7 @@ var mint = {
 						common.create_dom_element({
 							element_type	: "span",
 							inner_html		: uri_text,
-							parent			: line
+							parent			: links_wrap
 						})
 
 					}

@@ -75,10 +75,10 @@ var render_hoard = {
 				// place
 					if (row.place && row.place.length>0) {
 
-						const place = "| "+row.place;
+						const place = row.place;
 						common.create_dom_element({
 							element_type	: "div",
-							class_name		: "info_value",
+							class_name		: "info_value info_place",
 							text_content	: place,
 							parent			: lineTittleWrap
 						})
@@ -90,7 +90,7 @@ var render_hoard = {
 				const n_coins = row.coins.length
 				common.create_dom_element ({
 					element_type	: 'div',
-					class_name		: 'info_text_block',
+					class_name		: 'info_text_block info_total',
 					inner_html		: (tstring.total_coins || 'Total coins') + ': ' + n_coins,
 					parent			: fragment
 				})
@@ -100,7 +100,7 @@ var render_hoard = {
 			if (row.public_info) {
 				common.create_dom_element ({
 					element_type	: 'div',
-					class_name		: 'info_text_block',
+					class_name		: 'info_text_block info_public',
 					inner_html		: row.public_info,
 					parent			: fragment
 				})
@@ -148,13 +148,30 @@ var render_hoard = {
 
 		// link
 			if (row.link) {
+				// title of the section and the box that holds the link
+				const links_head = common.create_dom_element({
+					element_type	: 'div',
+					class_name		: 'info_line separator',
+					parent			: fragment
+				})
+				common.create_dom_element({
+					element_type	: 'label',
+					class_name		: 'big_label',
+					text_content	: tstring.links || 'Enlaces',
+					parent			: links_head
+				})
+				const links_wrap = common.create_dom_element({
+					element_type	: 'div',
+					class_name		: 'info_links',
+					parent			: fragment
+				})
 				common.create_dom_element ({
 					element_type	: 'a',
 					class_name		: 'icon_link info_value',
 					inner_html		: row.link,
 					href			: row.link,
 					target			: '_blank',
-					parent			: fragment
+					parent			: links_wrap
 				})
 			}
 

@@ -31,6 +31,7 @@
 
 		// row_fields js add
 		page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/' . $cwd . '/js/type_row_fields'.JS_SUFFIX.'.js';
+		page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/' . $cwd . '/js/type_analytics_slots.js'; // only look: fixed slots for weight / diameter / axis
 
 
 	// area name

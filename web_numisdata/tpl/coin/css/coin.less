@@ -394,3 +394,254 @@
 		}
 	}
 }
+
+/* ===== VISUAL REFRESH (only looks, the script is not touched). Delete from here to go back ===== */
+@media screen {
+
+  /* title, as in the other sections */
+  #main .inner > h1 {
+    margin-bottom: 0.25em;
+    color: #111;
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  #main .inner > .golden-separator {
+    height: 3px;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #222 0, #222 7em, #8a8a8a 7em, rgba(138, 138, 138, 0.15) 100%);
+  }
+  #main .result {
+    margin-top: 1.6em;
+  }
+
+  /* two cards: coin pictures at the left, data at the right */
+  #main .result #row_detail .row_wrapper {
+    display: grid;
+    grid-template-columns: minmax(15em, 22em) minmax(0, 1fr);
+    gap: 1.6em;
+    align-items: start;
+  }
+  #main .result #row_detail .identify_images_wrapper {
+    position: sticky;
+    top: 1em;
+    display: flex;
+    flex-flow: column;
+    gap: 1.2em;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.4em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  }
+  #main .result #row_detail .identify_images_wrapper > a.image_link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    padding: 0.6em;
+    background: radial-gradient(circle at 50% 40%, #fff 0, #f4f1e6 100%);
+    border: 0;
+    border-radius: 16px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  #main .result #row_detail .identify_images_wrapper > a.image_link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+  }
+  #main .result #row_detail .identify_images_wrapper > a.image_link > img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  #main .result #row_detail .info_container {
+    display: grid;
+    grid-template-columns: minmax(6.5em, 9em) minmax(0, 1fr);
+    column-gap: 1.6em;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.8em 2em 1.2em;
+    background: #fff;
+    border: 1px solid #e8e6df;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  }
+  /* each line of data */
+  #main .result #row_detail .info_container .left-labels,
+  #main .result #row_detail .info_container .rigth-values {
+    margin: 0;
+    padding: 0.7em 0;
+    border-bottom: 1px solid #f0ede4;
+    line-height: 1.5;
+  }
+  #main .result #row_detail .info_container .left-labels {
+    color: #005f54;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+    padding-top: 0.9rem; /* same middle line as the value next to it */
+  }
+  #main .result #row_detail .info_container .rigth-values {
+    color: #222;
+    font-size: 1.1rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  #main .result #row_detail .info_container a.rigth-values,
+  #main .result #row_detail .info_container .rigth-values a {
+    color: #2d8525;
+    font-weight: 500;
+  }
+  #main .result #row_detail .info_container a.rigth-values:hover {
+    color: #000;
+  }
+  /* the link icon stays on the line of its text */
+  #main .result #row_detail .info_container a.rigth-values a.icon_link {
+    display: inline;
+    padding: 0;
+    border: 0;
+  }
+  #main .result #row_detail .info_container .equivalents {
+    color: #777;
+    font-size: 0.9rem;
+  }
+
+  /* Obverse / Reverse: a band across the card, their data below */
+  #main .result #row_detail .info_container .left-labels:not(.sub-label):has(+ .left-labels.sub-label) {
+    grid-column: 1 / -1;
+    margin: 1em 0 0.2em;
+    padding: 0.55em 1em;
+    background: #f6eccb;
+    border: 0;
+    border-radius: 10px;
+    color: #7a5c12;
+    letter-spacing: 0.16em;
+  }
+  #main .result #row_detail .info_container .sub-label {
+    padding-left: 1em;
+    color: #777;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  /* bibliography */
+  #main .result #row_detail .info_container .vertical-group {
+    grid-column: 2;
+    width: 100%;
+    padding: 0.5em 0;
+    border-bottom: 1px solid #f0ede4;
+  }
+  #main .result #row_detail .info_container .vertical-group .sub-vertical-group {
+    margin: 0;
+    padding: 0.5em 0 0.5em 1em;
+    border-bottom: 0;
+    border-left: 3px solid #e6c65f;
+    margin-bottom: 0.6em;
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 960px) {
+  #main .result #row_detail .row_wrapper {
+    grid-template-columns: 100%;
+    gap: 1.2em;
+  }
+  #main .result #row_detail .identify_images_wrapper {
+    position: static;
+    flex-flow: row;
+    gap: 0.8em;
+    padding: 0.9em;
+  }
+  #main .result #row_detail .identify_images_wrapper > a.image_link {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  #main .result #row_detail .info_container {
+    grid-template-columns: 100%;
+    padding: 0.4em 1.2em 1em;
+  }
+  #main .result #row_detail .info_container .left-labels {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  #main .result #row_detail .info_container .rigth-values {
+    padding-top: 0.2em;
+  }
+  #main .result #row_detail .info_container .sub-label {
+    padding-left: 0.6em;
+  }
+  #main .result #row_detail .info_container .vertical-group {
+    grid-column: 1;
+  }
+}
+
+/* nicer letters: the data in Baskerville (font of the site files), labels stay in the sans of the site */
+@media screen {
+  #main .result #row_detail .info_container .rigth-values {
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+    color: #1d1b16;
+  }
+  #main .result #row_detail .info_container a.rigth-values,
+  #main .result #row_detail .info_container .rigth-values a {
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-color: rgba(45, 133, 37, 0.35);
+    text-underline-offset: 0.2em;
+  }
+  #main .result #row_detail .info_container .equivalents {
+    font-size: 1.05rem;
+    font-style: normal;
+  }
+  #main .result #row_detail .info_container .left-labels {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+  }
+  #main .result #row_detail .info_container .sub-label {
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+  }
+  #main .result #row_detail .info_container .vertical-group .sub-vertical-group {
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+  #main .result #row_detail .info_container .vertical-group .bibliographic_reference {
+    font-size: inherit;
+    font-weight: 400;
+    color: #3a372e;
+  }
+  #main .result #row_detail .info_container .vertical-group em {
+    font-style: italic;
+  }
+  /* value lines a bit taller to match the bigger letters */
+  #main .result #row_detail .info_container .left-labels {
+    padding-top: 1rem;
+  }
+}
+
+@media screen {
+  #main .result #row_detail .info_container .vertical-group .bibliographic_reference,
+  #main .result #row_detail .info_container .vertical-group .bibliographic_reference * {
+    line-height: 1.5;
+  }
+  #main .result #row_detail .info_container .left-labels {
+    padding-top: 1.05rem;
+  }
+}
+
+@media screen {
+  /* titles of books in the bibliography stay in italics */
+  #main .result #row_detail .info_container .vertical-group {
+    font-synthesis: style;
+  }
+}

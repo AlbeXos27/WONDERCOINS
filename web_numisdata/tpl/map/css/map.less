@@ -1425,3 +1425,49 @@
     left: 876px;
   }
 }
+
+/* ===== embed mode: only the map (small floating map of the findspot page) ===== */
+@media screen {
+  body.map_embed #wrapper > header,
+  body.map_embed #header,
+  body.map_embed footer,
+  body.map_embed #footer,
+  body.map_embed #map_rail,
+  body.map_embed #map_logo,
+  body.map_embed #map_chips,
+  body.map_embed #form_container,
+  body.map_embed #map_sheet,
+  body.map_embed #search_icon,
+  body.map_embed #export_data,
+  body.map_embed #main .inner > h1,
+  body.map_embed .leaflet-legend,
+  body.map_embed .leaflet-draw,
+  body.map_embed .leaflet-control-layers {
+    display: none !important;
+  }
+}
+
+@media screen {
+  html:has(body.map_embed),
+  body.map_embed {
+    overflow: hidden;
+    border-radius: 19px;
+  }
+  body.map_embed #main .map_container.map {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media screen {
+  /* embed mode: the map fills the whole frame (no room for the side bar) and has no drawing / save buttons */
+  body.map_fullpage.map_embed #main .map_container.map {
+    left: 0;
+    right: 0;
+  }
+  body.map_embed .leaflet-control-custom,
+  body.map_embed .leaflet-draw-toolbar {
+    display: none !important;
+  }
+}
